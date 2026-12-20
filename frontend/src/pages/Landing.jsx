@@ -37,6 +37,7 @@ function Checklist({ items }) {
 export default function Landing() {
   const t = useT()
   const c = t('landing')
+  const [beforeAccent, afterAccent] = c.title.split(c.titleAccent)
   const [courses, setCourses] = useState([])
   const [teachers, setTeachers] = useState([])
   const [activeTeacher, setActiveTeacher] = useState(null)
@@ -56,18 +57,18 @@ export default function Landing() {
       <section className="relative min-h-[90vh] flex items-center justify-center px-6 py-24">
         {/* bg glow */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-primary/10 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-purple-800/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#7814B9]/[0.15] rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-indigo-900/5 rounded-full blur-[100px]" />
         </div>
 
         <div className="relative max-w-4xl mx-auto text-center">
-          <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 border border-primary/30 bg-primary/5 rounded-full px-4 py-1.5 text-primary text-sm font-medium mb-8">
+          <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 border border-primary/30 bg-[#530987]/40 rounded-full px-4 py-1.5 text-[#E3C5FF] text-sm font-medium mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse2" />
             {t('landing.badge')}
           </motion.div>
 
           <motion.h1 {...fadeUp(0.2)} className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-text leading-[1.05] tracking-tight mb-6">
-            <span className="text-gradient">{c.title}</span>
+            {beforeAccent}<span className="text-gradient">{c.titleAccent}</span>{afterAccent}
           </motion.h1>
 
           <motion.p {...fadeUp(0.3)} className="text-muted text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto mb-10">
@@ -84,9 +85,9 @@ export default function Landing() {
           </motion.div>
 
           {/* Stats row */}
-          <motion.div {...fadeUp(0.5)} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16 pt-10 border-t border-border/50">
+          <motion.div {...fadeUp(0.5)} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16 pt-10 border-t border-transparent">
             {c.stats.map(([value, label]) => (
-              <div key={label} className="text-center">
+              <div key={label} className="text-center bg-gradient-to-b from-[#141422] to-[#0E0E1A]">
                 <p className="font-display text-base sm:text-xl font-bold text-text break-words">{value}</p>
                 <p className="text-muted text-sm mt-0.5">{label}</p>
               </div>

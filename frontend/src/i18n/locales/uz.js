@@ -134,6 +134,7 @@ export default {
   landing: {
     "badge": "QABUL OCHIQ — KELAJAGINGIZNI BUGUN BOSHLANG",
     "title": "Yillab nazariya emas, oylar davomida amaliyot bilan IT kasbini egallang",
+    "titleAccent": "oylar davomida amaliyot",
     "subtitle": "Amaliyotchi mutaxassislar bilan jonli onlayn darslar. 90% amaliyot, real loyihalar va ishga joylashishda to‘liq ko‘mak.",
     "browse": "Kurslarni ko‘rish",
     "apply": "Ariza qoldirish",

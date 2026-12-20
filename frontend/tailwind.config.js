@@ -4,15 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0F0F14',
-        surface: '#18181F',
-        'surface-2': '#1E1E27',
-        primary: '#7C3AED',
-        'primary-hover': '#8B5CF6',
-        'primary-dim': '#7C3AED33',
-        text: '#F3F4F6',
-        muted: '#A1A1AA',
-        border: '#27272A',
+        bg: '#090911',
+        surface: '#10101C',
+        'surface-2': '#171720',
+        primary: '#A347FF',
+        'primary-hover': '#B467FF',
+        'primary-dim': '#A347FF33',
+        text: '#FCFBFF',
+        muted: '#BDBDD0',
+        border: '#2B293B',
         success: '#22C55E',
         warning: '#F59E0B',
         danger: '#EF4444',
@@ -28,8 +28,8 @@ export default {
         '2xl': '1.25rem',
       },
       boxShadow: {
-        glow: '0 0 40px rgba(124, 58, 237, 0.15)',
-        'glow-sm': '0 0 20px rgba(124, 58, 237, 0.1)',
+        glow: '0 0 40px rgba(160, 24, 255, 0.38)',
+        'glow-sm': '0 0 20px rgba(160, 24, 255, 0.27)',
         card: '0 4px 24px rgba(0,0,0,0.4)',
       },
       animation: {

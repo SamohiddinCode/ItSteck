@@ -134,6 +134,7 @@ export default {
   landing: {
     "badge": "ENROLLMENT OPEN — NEW COHORT STARTING",
     "title": "Launch a real tech career with months of intense practice, not years of passive theory",
+    "titleAccent": "months of intense practice",
     "subtitle": "Live online classes with practicing tech experts. 90% real-world practice, portfolio projects, and dedicated career placement support.",
     "browse": "Explore Courses",
     "apply": "Apply Now",
