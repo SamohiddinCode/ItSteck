@@ -52,7 +52,7 @@ export default function CareerTest() {
       )}
 
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-        <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
+        <div className="icon-tile w-14 h-14 mx-auto mb-6">
           <Compass className="w-7 h-7 text-primary" />
         </div>
         <h1 className="section-title mb-3">{t('test.title')}</h1>
@@ -74,7 +74,7 @@ export default function CareerTest() {
           </div>
 
           <div className="h-1 rounded-full bg-surface-2 mb-8 overflow-hidden">
-            <motion.div className="h-full bg-primary rounded-full"
+            <motion.div className="h-full bg-primary action-fill rounded-full"
               animate={{ width: `${(step / QUESTIONS.length) * 100}%` }}
               transition={{ duration: 0.3 }} />
           </div>

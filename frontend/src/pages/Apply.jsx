@@ -73,7 +73,7 @@ export default function Apply() {
     <div className="max-w-xl mx-auto px-6 py-20">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
         <div className="text-center mb-10">
-          <h1 className="font-display text-4xl font-bold text-text mb-3">{t('apply.title')}</h1>
+          <h1 className="section-title mb-3">{t('apply.title')}</h1>
           <p className="text-muted">{t('apply.subtitle')}</p>
         </div>
 

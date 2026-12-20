@@ -18,10 +18,10 @@ export default function PublicLayout() {
         <PromoTicker />
         <Navbar />
       </div>
-      <main>
+      <main className="page-surface">
         <Outlet />
       </main>
-      <footer className="border-t border-border mt-24 py-10">
+      <footer className="border-t border-border bg-surface/40 mt-24 py-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <p className="text-muted text-sm">{t('footer.rights')}</p>

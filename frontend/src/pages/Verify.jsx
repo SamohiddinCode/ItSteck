@@ -47,7 +47,7 @@ export default function Verify() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-20">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-        <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
+        <div className="icon-tile w-14 h-14 mx-auto mb-6">
           <ShieldCheck className="w-7 h-7 text-primary" />
         </div>
         <h1 className="section-title mb-3">{t('verify.title')}</h1>

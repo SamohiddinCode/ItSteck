@@ -27,7 +27,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.2 }}
-            className={`relative w-full ${sizes[size]} bg-surface border border-border rounded-2xl shadow-card overflow-hidden`}
+            className={`relative w-full ${sizes[size]} card shadow-card overflow-hidden`}
           >
             <div className="flex items-center justify-between px-6 py-5 border-b border-border">
               <h2 className="font-display text-lg font-semibold text-text">{title}</h2>

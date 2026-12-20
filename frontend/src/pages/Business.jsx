@@ -80,7 +80,7 @@ const fadeUp = (delay = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { 
 
 function SectionHead({ tag, title, sub }) {
   return <motion.div {...fadeUp()} className="text-center max-w-3xl mx-auto mb-12">
-    {tag && <p className="text-primary text-xs font-semibold uppercase tracking-[0.2em] mb-3">{tag}</p>}
+    {tag && <p className="section-label">{tag}</p>}
     <h2 className="section-title mb-4">{title}</h2>
     {sub && <p className="text-muted text-lg leading-relaxed">{sub}</p>}
   </motion.div>
@@ -133,17 +133,17 @@ export default function Business() {
       <div className="absolute inset-0 pointer-events-none">
       <div className="absolute w-[700px] h-[430px] bg-primary/10 blur-[130px] rounded-full left-1/2 top-1/3 -translate-x-1/2" /></div>
       <div className="relative max-w-5xl mx-auto text-center">
-        <motion.div {...fadeUp()} className="inline-flex items-center gap-2 border border-primary/30 bg-primary/5 rounded-full px-4 py-1.5 text-primary text-sm font-medium mb-7"><BriefcaseBusiness className="w-4 h-4" />{c.badge}</motion.div>
-        <motion.h1 {...fadeUp(.1)} className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight mb-6">{c.title}</motion.h1>
+        <motion.div {...fadeUp()} className="hero-badge mb-7"><BriefcaseBusiness className="w-4 h-4" />{c.badge}</motion.div>
+        <motion.h1 {...fadeUp(.1)} className="hero-title">{c.title}</motion.h1>
         <motion.p {...fadeUp(.2)} className="text-muted text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-9">{c.sub}</motion.p>
         <motion.div {...fadeUp(.3)} className="flex flex-col sm:flex-row gap-3 justify-center">
       <button onClick={() => scrollTo('b2b-form')} className="btn bg-primary hover:bg-primary-hover text-white min-h-12 py-3 whitespace-normal px-7 shadow-glow">{c.discuss}<ArrowRight className="w-4 h-4" /></button>
       <button onClick={() => scrollTo(c.assurances ? 'b2b-calculator' : 'b2b-programs')} className="btn bg-surface-2 hover:bg-border border border-border min-h-12 py-3 whitespace-normal px-7">{c.programs}</button></motion.div>
         {c.assurances && <p className="text-muted text-sm mt-6">{c.assurances.join(' · ')}</p>}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-16">{c.facts.map(([v,l],i)=>
-      <motion.div key={v} {...fadeUp(.35+i*.06)} className="card p-5">
-      <div className="font-display text-base break-words md:text-2xl font-bold text-primary">{v}</div>
-      <div className="text-muted text-xs mt-1">{l}</div></motion.div>)}</div>
+        <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 mt-14">{c.facts.map(([v,l],i)=>
+      <motion.div key={v} {...fadeUp(.35+i*.06)} className="hero-stat">
+      <div className="metric-value self-center text-base sm:text-xl font-bold leading-tight break-words">{v}</div>
+      <div className="text-muted text-xs sm:text-sm">{l}</div></motion.div>)}</div>
       </div>
     </section>
 
@@ -151,7 +151,7 @@ export default function Business() {
       <SectionHead tag={c.audienceTag} title={c.audienceTitle} sub={c.audienceSub}/>
       <div className="grid lg:grid-cols-3 gap-6">{audiences.map(({icon:Icon,tag,title,text,bullets,target},i)=>
       <motion.article key={title} {...fadeUp(i*.08)} className="card p-7 flex flex-col hover:border-primary/30 transition-colors">
-      <div className="flex items-center gap-3 text-xs text-primary font-semibold mb-5"><span className="w-10 h-10 bg-primary/10 border border-primary/20 rounded-xl grid place-items-center"><Icon className="w-5 h-5"/></span>{tag}</div>
+      <div className="flex items-center gap-3 text-xs text-primary font-semibold mb-5"><span className="icon-tile w-10 h-10"><Icon className="w-5 h-5"/></span>{tag}</div>
       <h3 className="font-display text-xl font-bold mb-3">{title}</h3>
       <p className="text-muted text-sm leading-relaxed mb-6">{text}</p>
       <ul className="space-y-3 mt-auto">{bullets.map(x=><li key={x} className="flex gap-2 text-sm text-muted"><Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"/>{x}</li>)}</ul>{target && <p className="text-muted text-sm mb-5">{target}</p>}<button onClick={() => request([1,2,0][i])} className="btn bg-surface-2 hover:bg-border min-h-10 py-2 whitespace-normal mt-7 text-sm">{c.custom}<ArrowRight className="w-4 h-4"/></button></motion.article>)}</div></section>
@@ -160,7 +160,7 @@ export default function Business() {
       <div className="max-w-7xl mx-auto px-6 py-24">
       <SectionHead tag={c.formatTag} title={c.formatTitle} sub={c.formatSub}/>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{benefits.map(([Icon,title,text],i)=>
-      <motion.div key={title} {...fadeUp(i*.05)} className="card p-6"><Icon className="w-5 h-5 text-primary mb-4"/>
+      <motion.div key={title} {...fadeUp(i*.05)} className="card p-6"><span className="icon-tile h-10 w-10 mb-4"><Icon className="h-5 w-5" /></span>
       <h3 className="font-display font-semibold mb-2">{title}</h3>
       <p className="text-muted text-sm leading-relaxed">{text}</p></motion.div>)}</div></div></section>
 
@@ -168,7 +168,7 @@ export default function Business() {
       <SectionHead tag={c.programTag} title={c.programTitle}/>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">{c.programList.map(([title,meta,items,team],i)=>
       <motion.article key={title} {...fadeUp(i*.07)} className="card p-6 flex flex-col">
-      <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary grid place-items-center mb-5">{i===0?<Bot/>:i===1?<Laptop2/>:i===2?<ShieldCheck/>:<Sparkles/>}</div>{team && <p className="text-sm text-muted mb-3">{team}</p>}<h3 className="font-display font-bold text-lg min-h-14">{title}</h3>
+      <div className="icon-tile w-10 h-10 mb-5">{i===0?<Bot/>:i===1?<Laptop2/>:i===2?<ShieldCheck/>:<Sparkles/>}</div>{team && <p className="text-sm text-muted mb-3">{team}</p>}<h3 className="font-display font-bold text-lg min-h-14">{title}</h3>
       <p className="text-primary text-xs font-semibold mt-3 mb-5">{meta}</p>
       <ul className="space-y-2.5 flex-1">{items.map(x=><li key={x} className="flex gap-2 text-muted text-sm"><Check className="w-4 h-4 text-primary shrink-0"/>{x}</li>)}</ul>
       <button onClick={() => request(i)} className="btn bg-primary hover:bg-primary-hover text-white min-h-10 py-2 whitespace-normal mt-6 text-sm">{c.proposal ?? c.discuss}</button></motion.article>)}</div></section>
@@ -179,7 +179,7 @@ export default function Business() {
       <div className="grid lg:grid-cols-2 gap-6">
       <motion.div {...fadeUp()} className="card p-7 space-y-7">
       <div>
-      <label className="label">{c.employees}: <span className="text-text">{people} {c.unit}</span></label><input aria-label={c.employees} type="range" min="5" max="60" value={people} onChange={e=>setPeople(+e.target.value)} className="w-full accent-violet-600"/>
+      <label className="label">{c.employees}: <span className="text-text">{people} {c.unit}</span></label><input aria-label={c.employees} type="range" min="5" max="60" value={people} onChange={e=>setPeople(+e.target.value)} className="w-full accent-primary"/>
       <div className="flex justify-between text-xs text-muted mt-2"><span>5</span><span>15</span><span>30</span><span>60+</span></div></div>
       <Select label={c.direction} value={direction} onChange={e=>setDirection(+e.target.value)}>{c.directions.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select>{c.hints && <p className="text-sm text-muted">{c.hints[direction]}</p>}<Select label={c.schedule} value={schedule} onChange={e=>setSchedule(+e.target.value)}>{c.schedules.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></motion.div>
       <motion.div {...fadeUp(.1)} className="card p-7 glow-border">
@@ -194,14 +194,14 @@ export default function Business() {
     <section className="max-w-7xl mx-auto px-6 py-24">
       <SectionHead tag={c.stepsTag} title={c.stepsTitle}/>
       <div className="grid md:grid-cols-5 gap-4">{c.steps.map(([n,title,text],i)=>
-      <motion.div key={n} {...fadeUp(i*.06)} className="card p-5"><span className="font-display text-2xl font-bold text-primary/70">{n}</span>
+      <motion.div key={n} {...fadeUp(i*.06)} className="card p-5"><span className="font-display text-2xl font-bold metric-value">{n}</span>
       <h3 className="font-display font-semibold mt-4 mb-2">{title}</h3>
       <p className="text-muted text-sm leading-relaxed">{text}</p></motion.div>)}</div></section>
 
     <section id="b2b-form" className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24">
       <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start">
       <motion.div {...fadeUp()}>
-      <p className="text-primary text-xs uppercase tracking-[.2em] font-semibold mb-3">{c.formTag}</p>
+      <p className="section-label">{c.formTag}</p>
       <h2 className="section-title mb-5">{c.formTitle}</h2>
       <p className="text-muted text-lg leading-relaxed">{c.formSub}</p>
       <div className="mt-8 space-y-3 text-sm text-muted">
@@ -217,7 +217,7 @@ export default function Business() {
       <Select label={c.wish} value={form.wish} onChange={e=>setForm({...form,wish:+e.target.value})}>{wishes.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></div>
       <Input label={c.alternate} value={form.alternate} onChange={e=>setForm({...form,alternate:e.target.value})}/>
     <Input label={c.notes} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/>
-    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-violet-600"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full whitespace-normal h-auto min-h-12 py-3">{c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
+    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full whitespace-normal h-auto min-h-12 py-3">{c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
 
     <section className="max-w-4xl mx-auto px-6 py-24">
       <SectionHead tag={c.faqTag} title={c.faqTitle}/>

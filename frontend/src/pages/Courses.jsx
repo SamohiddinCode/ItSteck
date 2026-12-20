@@ -29,7 +29,7 @@ export default function Courses() {
     <div className="max-w-7xl mx-auto px-6 py-16">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-12">
-        <h1 className="font-display text-5xl font-bold text-text mb-3">{t('courses.title')}</h1>
+        <h1 className="section-title mb-3">{t('courses.title')}</h1>
         <p className="text-muted text-lg">{t('courses.subtitle')}</p>
       </motion.div>
 
@@ -63,7 +63,7 @@ export default function Courses() {
         <div className="flex justify-center gap-2 mt-12">
           {Array.from({ length: meta.pages }, (_, i) => i + 1).map((p) => (
             <button key={p} onClick={() => setPage(p)}
-              className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-primary text-white' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
+              className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-primary action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
               {p}
             </button>
           ))}

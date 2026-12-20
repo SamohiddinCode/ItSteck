@@ -44,7 +44,7 @@ export default function CourseDetail() {
           </div>
         )}
 
-        <h1 className="font-display text-4xl font-bold text-text mb-4">{course.title}</h1>
+        <h1 className="section-title mb-4">{course.title}</h1>
         <p className="text-muted text-lg leading-relaxed mb-10">{course.description}</p>
 
         <Link to={`/apply?course=${course.id}`}

@@ -29,7 +29,7 @@ export default function Legal({ type }) {
   const page = pages[type]
   return <div className="max-w-4xl mx-auto px-6 py-20">
     <Link to="/" className="inline-flex items-center gap-2 text-muted hover:text-text text-sm mb-9"><ArrowLeft className="w-4 h-4"/>На главную</Link>
-    <div className="flex items-center gap-3 mb-5"><span className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 grid place-items-center"><ShieldCheck className="w-5 h-5 text-primary"/></span><h1 className="font-display text-4xl md:text-5xl font-bold">{page.title}</h1></div>
+    <div className="flex items-center gap-3 mb-5"><span className="icon-tile w-11 h-11"><ShieldCheck className="w-5 h-5 text-primary"/></span><h1 className="section-title">{page.title}</h1></div>
     <p className="text-muted text-lg leading-relaxed mb-10">{page.intro}</p>
     <div className="space-y-5">{page.sections.map(([title,text])=><section key={title} className="card p-6"><h2 className="font-display text-xl font-semibold mb-2">{title}</h2><p className="text-muted leading-relaxed">{text}</p></section>)}</div>
     <p className="text-muted text-sm mt-8">Последнее обновление: 3 сентября 2026 года.</p>

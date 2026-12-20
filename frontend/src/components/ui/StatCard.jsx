@@ -20,7 +20,7 @@ export default function StatCard({ icon: Icon, label, value, sub, color = 'prima
       </div>
       <div>
         <p className="text-muted text-sm font-medium">{label}</p>
-        <p className="text-text text-2xl font-display font-bold mt-0.5">{value ?? '—'}</p>
+        <p className="metric-value text-2xl font-display font-bold mt-0.5">{value ?? '—'}</p>
         {sub && <p className="text-muted text-xs mt-0.5">{sub}</p>}
       </div>
     </motion.div>

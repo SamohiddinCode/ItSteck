@@ -40,7 +40,7 @@ export default function Login() {
     <div className="min-h-screen bg-bg bg-noise flex items-center justify-center px-6">
       {/* bg glow */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/8 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[100px]" />
       </div>
 
       <div className="fixed top-4 right-4 z-10">
@@ -59,7 +59,7 @@ export default function Login() {
         </div>
 
         <div className="card p-8 glow-border">
-          <h1 className="font-display text-2xl font-bold text-text mb-1">{t('login.title')}</h1>
+          <h1 className="page-title mb-1">{t('login.title')}</h1>
           <p className="text-muted text-sm mb-8">{t('login.subtitle')}</p>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">

@@ -21,7 +21,7 @@ const icons = [Video, Zap, Briefcase, Users, Globe, Clock]
 
 function Heading({ copy: [label, title, description] }) {
   return <div className="max-w-3xl mx-auto mb-10 text-center">
-    <p className="text-primary text-xs font-bold tracking-widest mb-3">{label}</p>
+    <p className="section-label">{label}</p>
     <h2 className="section-title mb-4">{title}</h2>
     <p className="text-muted leading-relaxed">{description}</p>
   </div>
@@ -63,12 +63,12 @@ export default function Landing() {
         </div>
 
         <div className="relative w-full max-w-4xl mx-auto text-center">
-          <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 border border-primary/30 bg-[#530987]/40 rounded-full px-4 py-1.5 text-[#E3C5FF] text-sm font-medium mb-8">
+          <motion.div {...fadeUp(0.1)} className="hero-badge mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse2" />
             {t('landing.badge')}
           </motion.div>
 
-          <motion.h1 {...fadeUp(0.2)} className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-text leading-[1.05] tracking-tight mb-6">
+          <motion.h1 {...fadeUp(0.2)} className="hero-title">
             {beforeAccent}<span className="text-gradient">{c.titleAccent}</span>{afterAccent}
           </motion.h1>
 
@@ -105,7 +105,7 @@ export default function Landing() {
             return (
               <li key={step} className="card p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-purple-600/20 ring-1 ring-inset ring-purple-400/20 text-purple-400">
+                  <span className="icon-tile h-10 w-10">
                     <StepIcon aria-hidden="true" size={20} strokeWidth={1.7} />
                   </span>
                   <p className="text-xs text-primary tracking-widest font-bold">{step}</p>
@@ -125,7 +125,7 @@ export default function Landing() {
           {c.features.map(([title, description], i) => {
             const Icon = icons[i]
             return <article key={title} className="card p-7">
-              <Icon className="text-primary mb-5" />
+              <span className="icon-tile h-10 w-10 mb-5"><Icon className="h-5 w-5" /></span>
               <h3 className="font-display font-bold text-lg mb-2">{title}</h3>
               <p className="text-muted leading-relaxed">{description}</p>
             </article>

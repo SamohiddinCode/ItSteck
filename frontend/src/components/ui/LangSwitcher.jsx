@@ -45,7 +45,7 @@ export default function LangSwitcher({ align = 'right', className }) {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
             className={clsx(
-              'absolute top-full mt-2 w-40 rounded-xl border border-border bg-surface shadow-card overflow-hidden z-50',
+              'absolute top-full mt-2 w-40 card shadow-card overflow-hidden z-50',
               align === 'right' ? 'right-0' : 'left-0'
             )}
           >
@@ -56,7 +56,7 @@ export default function LangSwitcher({ align = 'right', className }) {
                 onClick={() => { setLang(l.code); setOpen(false) }}
                 className={clsx(
                   'w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm transition-colors',
-                  l.code === lang ? 'text-primary bg-primary/5' : 'text-muted hover:text-text hover:bg-surface-2'
+                  l.code === lang ? 'nav-current' : 'text-muted hover:text-text hover:bg-surface-2'
                 )}
               >
                 {l.label}

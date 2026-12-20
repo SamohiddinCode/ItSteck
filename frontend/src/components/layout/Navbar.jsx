@@ -38,7 +38,7 @@ export default function Navbar() {
               key={l.to}
               to={l.to}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                pathname === l.to ? 'text-text bg-surface-2' : 'text-muted hover:text-text hover:bg-surface-2/50'
+                pathname === l.to ? 'nav-current' : 'text-muted hover:text-text hover:bg-surface-2/50'
               }`}
             >
               {t(l.key)}
@@ -72,7 +72,7 @@ export default function Navbar() {
             <div className="px-4 py-4 flex flex-col gap-1">
               {links.map((l) => (
                 <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
-                  className="px-4 py-3 rounded-xl text-sm font-medium text-muted hover:text-text hover:bg-surface-2 transition-colors">
+                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${pathname === l.to ? 'nav-current' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
                   {t(l.key)}
                 </Link>
               ))}
