@@ -15,7 +15,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="card p-10 max-w-lg glow-border">
           <h1 className="font-display text-3xl font-bold mb-3">Не удалось открыть страницу</h1>
           <p className="text-muted mb-7">Обновите страницу. Если ошибка повторится, свяжитесь с нами.</p>
-          <button onClick={() => window.location.reload()} className="btn bg-primary hover:bg-primary-hover text-white h-11 px-7">Обновить страницу</button>
+          <button onClick={() => window.location.reload()} className="btn btn-primary">Обновить страницу</button>
         </div>
       </main>
     )

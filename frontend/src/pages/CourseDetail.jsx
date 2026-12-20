@@ -29,7 +29,7 @@ export default function CourseDetail() {
   )
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
         <Link to="/courses" className="inline-flex items-center gap-2 text-muted hover:text-text text-sm mb-8 transition-colors">
           <ArrowLeft className="w-4 h-4" /> {t('courseDetail.back')}
@@ -48,7 +48,7 @@ export default function CourseDetail() {
         <p className="text-muted text-lg leading-relaxed mb-10">{course.description}</p>
 
         <Link to={`/apply?course=${course.id}`}
-          className="btn bg-primary hover:bg-primary-hover text-white h-12 px-8 text-base shadow-glow">
+          className="btn btn-primary btn-lg">
           {t('courseDetail.apply')} →
         </Link>
       </motion.div>

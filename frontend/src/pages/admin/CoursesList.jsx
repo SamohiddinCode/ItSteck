@@ -65,12 +65,12 @@ export default function CoursesList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal({ open: true, course: row })}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors">
-            <Pencil className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors">
-            <Trash2 className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       )
@@ -80,7 +80,7 @@ export default function CoursesList() {
   return (
     <div>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between mb-8">
+        className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="page-title">Courses</h1>
           <p className="text-muted mt-1">{data.total} total courses</p>

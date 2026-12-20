@@ -21,21 +21,21 @@ export default function PublicLayout() {
       <main className="page-surface">
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-surface/40 mt-24 py-10">
+      <footer className="border-t border-border bg-surface/40 mt-12 py-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <p className="text-muted text-sm">{t('footer.rights')}</p>
             <p className="text-muted text-sm mt-1">{t('footer.company')}</p>
             <a href={`tel:${CONTACT_PHONE}`}
-              className="inline-flex items-center gap-2 text-text text-sm font-medium mt-2 hover:text-primary transition-colors">
+              className="action-link mt-2 hover:text-primary transition-colors">
               <Phone className="w-3.5 h-3.5 text-primary" />
               {formatPhone(CONTACT_PHONE)}
             </a>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-5">
             <SocialLinks />
-            <Link to="/privacy" className="text-muted/60 text-xs hover:text-muted transition-colors">{t('footer.privacy')}</Link>
-            <Link to="/terms" className="text-muted/60 text-xs hover:text-muted transition-colors">{t('footer.terms')}</Link>
+            <Link to="/privacy" className="inline-flex items-center min-h-10 text-muted text-sm hover:text-primary transition-colors">{t('footer.privacy')}</Link>
+            <Link to="/terms" className="inline-flex items-center min-h-10 text-muted text-sm hover:text-primary transition-colors">{t('footer.terms')}</Link>
           </div>
         </div>
       </footer>

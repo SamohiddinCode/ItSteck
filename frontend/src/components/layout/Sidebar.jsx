@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, BookOpen, Users, UserCheck, LogOut, Award, ShieldCheck, Tag,
@@ -22,6 +24,7 @@ const nav = [
 ]
 
 export default function Sidebar() {
+  const [open, setOpen] = useState(false)
   const { logout, user, role } = useAuth()
   const navigate = useNavigate()
   const t = useT()
@@ -34,20 +37,26 @@ export default function Sidebar() {
   const items = nav.filter((item) => item.roles.includes(role))
 
   return (
-    <aside className="w-64 flex-shrink-0 flex flex-col bg-surface border-r border-border h-screen sticky top-0">
+    <aside className="relative z-30 w-full lg:w-64 shrink-0 flex flex-col bg-surface border-b lg:border-b-0 lg:border-r border-border lg:h-dvh">
       {/* Logo */}
-      <div className="px-4 h-16 flex items-center justify-between border-b border-border">
+      <div className="px-3 h-16 shrink-0 flex items-center justify-between border-b border-border">
         <Logo className="h-8" />
         <ThemeToggle />
         <LangSwitcher />
+        <button type="button" className="icon-control lg:hidden" aria-label={t('admin.menu')}
+          aria-expanded={open} aria-controls="admin-navigation" onClick={() => setOpen(!open)}>
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
+      <div id="admin-navigation" className={clsx(open ? 'flex' : 'hidden',
+        'absolute top-full left-0 w-full max-h-[calc(100dvh-4rem)] bg-surface shadow-card flex-col lg:static lg:flex lg:max-h-none lg:flex-1 lg:min-h-0 lg:shadow-none')}>
       {/* Nav */}
       <nav className="flex-1 px-4 py-6 flex flex-col gap-1 overflow-y-auto">
         <p className="text-muted/50 text-xs font-medium uppercase tracking-widest px-4 mb-3">{t('admin.menu')}</p>
         {items.map(({ to, key, icon: Icon, end }) => (
           <NavLink
-            key={to}
+            key={to} onClick={() => setOpen(false)}
             to={to}
             end={end}
             className={({ isActive }) =>
@@ -78,6 +87,7 @@ export default function Sidebar() {
           <LogOut className="w-4 h-4" />
           {t('admin.signOut')}
         </button>
+      </div>
       </div>
     </aside>
   )

@@ -34,7 +34,7 @@ export default function SocialLinks({ className = '' }) {
           rel="noopener noreferrer"
           aria-label={label}
           title={label}
-          className="w-9 h-9 rounded-xl border border-border bg-surface-2 flex items-center justify-center
+          className="w-10 h-10 rounded-xl border border-border bg-surface-2 flex items-center justify-center
                      text-muted hover:text-primary hover:border-primary/30 hover:bg-primary/5
                      transition-all duration-200"
         >

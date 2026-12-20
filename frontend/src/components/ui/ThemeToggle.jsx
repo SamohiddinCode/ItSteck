@@ -18,7 +18,7 @@ export default function ThemeToggle() {
   return (
     <button type="button" aria-label={(labels[lang] ?? labels.ru)[light ? 1 : 0]}
       onClick={() => setTheme(toggleTheme())}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-text hover:text-primary hover:bg-surface-2 transition-colors">
+      className="icon-control border border-border bg-surface">
       <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
     </button>
   )

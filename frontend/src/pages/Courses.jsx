@@ -26,7 +26,7 @@ export default function Courses() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-16">
+    <div className="section-wrap">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-12">
         <h1 className="section-title mb-3">{t('courses.title')}</h1>
@@ -39,7 +39,7 @@ export default function Courses() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder={t('courses.searchPlaceholder')}
+          aria-label={t('courses.searchPlaceholder')} placeholder={t('courses.searchPlaceholder')}
           className="input-field pl-11"
         />
       </div>
@@ -60,10 +60,10 @@ export default function Courses() {
 
       {/* Pagination */}
       {meta.pages > 1 && (
-        <div className="flex justify-center gap-2 mt-12">
+        <div className="flex flex-wrap justify-center gap-1 mt-12">
           {Array.from({ length: meta.pages }, (_, i) => i + 1).map((p) => (
-            <button key={p} onClick={() => setPage(p)}
-              className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-primary action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
+            <button key={p} aria-current={p === page ? 'page' : undefined} onClick={() => setPage(p)}
+              className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-primary action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
               {p}
             </button>
           ))}

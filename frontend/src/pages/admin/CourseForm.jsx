@@ -59,7 +59,7 @@ export default function CourseForm({ course, onSuccess, onCancel }) {
         <span className="text-sm text-muted">Active (visible to students)</span>
       </label>
       {errors.submit && <p className="text-sm text-danger">{errors.submit}</p>}
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button onClick={handleSubmit} loading={loading} className="flex-1">
           {course ? 'Save Changes' : 'Create Course'}
         </Button>

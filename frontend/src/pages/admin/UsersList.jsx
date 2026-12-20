@@ -103,18 +103,18 @@ export default function UsersList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal({ open: true, user: row })} title="Edit"
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors">
-            <Pencil className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleToggleActive(row)} disabled={busy === row.id || row.id === me?.id}
             title={row.is_active ? 'Deactivate' : 'Activate'}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors disabled:opacity-30 disabled:hover:bg-transparent">
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors disabled:opacity-30 disabled:hover:bg-transparent">
             {row.is_active ? <Ban className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
           </button>
           <button onClick={() => handleDelete(row)} disabled={busy === row.id || row.id === me?.id}
             title="Delete"
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors disabled:opacity-30 disabled:hover:bg-transparent">
-            <Trash2 className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors disabled:opacity-30 disabled:hover:bg-transparent" aria-label="Delete">
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       )
@@ -124,12 +124,12 @@ export default function UsersList() {
   return (
     <div>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between mb-8">
+        className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="page-title">Team</h1>
           <p className="text-muted mt-1">{data.total} panel users</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(1) }}
             className="input-field w-40 text-sm">
             <option value="">All Roles</option>

@@ -49,7 +49,7 @@ export default function TeacherForm({ teacher, onSuccess, onCancel }) {
       <Input label="Photo URL (optional)" placeholder="https://..."
         value={form.photo_url} onChange={(e) => setForm({ ...form, photo_url: e.target.value })} />
       {errors.submit && <p className="text-sm text-danger">{errors.submit}</p>}
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button onClick={handleSubmit} loading={loading} className="flex-1">
           {teacher ? 'Save Changes' : 'Create Teacher'}
         </Button>

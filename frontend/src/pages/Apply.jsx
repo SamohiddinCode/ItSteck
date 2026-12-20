@@ -70,7 +70,7 @@ export default function Apply() {
   }
 
   return (
-    <div className="max-w-xl mx-auto px-6 py-20">
+    <div className="max-w-xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
         <div className="text-center mb-10">
           <h1 className="section-title mb-3">{t('apply.title')}</h1>
@@ -114,7 +114,7 @@ export default function Apply() {
           {errors.submit && <p className="text-sm text-danger">{t(errors.submit)}</p>}
           <label className="flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-violet-600" />
-            <span>Я согласен на обработку персональных данных и принимаю <Link to="/privacy" className="text-primary hover:underline">политику конфиденциальности</Link>.</span>
+            <span>{t('apply.consentStart')} <Link to="/privacy" className="text-primary underline underline-offset-2">{t('apply.policy')}</Link>{t('apply.consentEnd')}</span>
           </label>
           <Button onClick={handleSubmit} disabled={!consent} loading={loading} size="lg" className="mt-2 w-full">
             {t('apply.submit')}

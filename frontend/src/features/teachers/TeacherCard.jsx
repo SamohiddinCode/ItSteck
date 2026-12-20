@@ -17,16 +17,16 @@ export default function TeacherCard({ teacher, onLearnMore }) {
       </div>
 
       <div className="flex-1 flex flex-col gap-2">
-        <h3 className="font-display text-base font-semibold text-text group-hover:text-primary transition-colors">
+        <h3 className="card-title group-hover:text-primary transition-colors">
           {teacher.name}
         </h3>
-        <p className="text-muted text-sm leading-relaxed flex-1">{truncate(teacher.bio, 110)}</p>
+        <p className="card-copy flex-1">{truncate(teacher.bio, 110)}</p>
       </div>
 
       <button
         type="button"
         onClick={onLearnMore}
-        className="inline-flex items-center gap-1.5 self-start text-primary hover:text-primary-hover text-sm font-medium transition-colors"
+        className="action-link self-start"
       >
         {t('landing.teachers.learnMore')} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
       </button>

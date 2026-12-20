@@ -19,8 +19,8 @@ export default {
         info: 'rgb(var(--ui-info) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['"DM Sans"', 'sans-serif'],
-        display: ['"Syne"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Manrope"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       borderRadius: {
@@ -28,8 +28,8 @@ export default {
         '2xl': '1.25rem',
       },
       boxShadow: {
-        glow: '0 0 40px rgba(160, 24, 255, 0.38)',
-        'glow-sm': '0 0 20px rgba(160, 24, 255, 0.27)',
+        glow: '0 6px 20px rgba(117, 49, 220, 0.24)',
+        'glow-sm': '0 4px 14px rgba(117, 49, 220, 0.16)',
         card: '0 4px 24px rgba(0,0,0,0.4)',
       },
       animation: {

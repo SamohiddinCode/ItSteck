@@ -18,7 +18,7 @@ function SectionHeading({ label, title, description }) {
     <motion.div {...fadeUp()} className="text-center max-w-3xl mx-auto mb-10">
       <p className="section-label">{label}</p>
       <h2 className="section-title">{title}</h2>
-      {description && <p className="text-muted leading-relaxed mt-4">{description}</p>}
+      {description && <p className="section-intro mt-4">{description}</p>}
     </motion.div>
   )
 }
@@ -29,8 +29,8 @@ function InfoCard({ icon: Icon, title, text, index }) {
       <span className="icon-tile h-10 w-10 mb-5">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h3 className="font-display font-bold text-lg mb-2">{title}</h3>
-      <p className="text-muted leading-relaxed">{text}</p>
+      <h3 className="card-title mb-2">{title}</h3>
+      <p className="card-copy">{text}</p>
     </motion.article>
   )
 }
@@ -41,7 +41,7 @@ export default function About() {
 
   return (
     <div className="overflow-x-hidden">
-      <section className="relative max-w-7xl mx-auto px-6 pt-20 md:pt-24 pb-16">
+      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-12 md:pb-16">
         <div aria-hidden="true" className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#7814B9]/[0.15] rounded-full blur-[120px] pointer-events-none" />
         <div className="relative max-w-4xl mx-auto text-center">
           <motion.div {...fadeUp()} className="hero-badge mb-8">
@@ -51,7 +51,7 @@ export default function About() {
           <motion.h1 {...fadeUp(.1)} className="hero-title">
             {before}<span className="text-gradient">{c.titleAccent}</span>{after}
           </motion.h1>
-          <motion.p {...fadeUp(.2)} className="text-muted text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+          <motion.p {...fadeUp(.2)} className="section-intro">
             {c.intro}
           </motion.p>
         </div>
@@ -61,7 +61,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <SectionHeading label={c.why} title={c.heading} />
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
           <motion.div {...fadeUp()} className="text-muted leading-relaxed space-y-5">
@@ -75,7 +75,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <SectionHeading label={c.valuesTag} title={c.valuesHeading} />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {c.values.map(([title, text], i) => (
@@ -84,7 +84,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <SectionHeading label={c.path} title={c.roadmap} description={c.roadmapText} />
         <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {c.timeline.map(([year, title, text], i) => (
@@ -93,14 +93,14 @@ export default function About() {
                 <span className="metric-value font-display font-bold text-2xl">{year}</span>
                 {i === 0 && <span className="badge bg-primary/10 text-purple-300">{c.phase}</span>}
               </div>
-              <h3 className="font-display font-bold my-3">{title}</h3>
-              <p className="text-muted text-sm leading-relaxed">{text}</p>
+              <h3 className="card-title my-3">{title}</h3>
+              <p className="card-copy">{text}</p>
             </motion.li>
           ))}
         </ol>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <div className="grid md:grid-cols-3 gap-5">
           {c.community.map(([title, text], i) => (
             <InfoCard key={title} icon={communityIcons[i]} title={title} text={text} index={i} />
@@ -113,10 +113,10 @@ export default function About() {
             <h2 className="section-title mb-4">{c.start}</h2>
             <p className="text-muted leading-relaxed mb-10">{c.prompt}</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link to="/test" className="btn bg-primary hover:bg-primary-hover text-white min-h-12 py-3 px-8 shadow-glow">
+              <Link to="/test" className="btn btn-primary btn-lg">
                 {c.find}<ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/business" className="btn bg-surface-2 hover:bg-border text-text border border-border min-h-12 py-3 px-8">
+              <Link to="/business" className="btn btn-secondary btn-lg">
                 {c.corporate}
               </Link>
             </div>

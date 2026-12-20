@@ -41,10 +41,10 @@ export default function AdminLayout() {
 
   return (
     <ToastContext.Provider value={toast}>
-      <div className="flex h-screen bg-bg overflow-hidden">
+      <div className="flex flex-col lg:flex-row h-dvh bg-bg overflow-hidden">
         <Sidebar />
-        <div className="page-surface flex-1 overflow-y-auto">
-          <div className="max-w-6xl mx-auto px-6 py-8">
+        <div className="page-surface min-w-0 min-h-0 flex-1 overflow-y-auto">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
             <Outlet />
           </div>
         </div>

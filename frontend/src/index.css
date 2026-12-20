@@ -5,13 +5,13 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; color-scheme: dark; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; color-scheme: dark; }
 
   :root {
     --ui-bg: 9 9 17;
     --ui-surface: 16 16 28;
     --ui-surface-2: 23 23 32;
-    --ui-primary: 163 71 255;
+    --ui-primary: 146 55 238;
     --ui-primary-hover: 180 103 255;
     --ui-primary-dim: 163 71 255;
     --ui-text: 252 251 255;
@@ -21,12 +21,16 @@
     --ui-warning: 245 158 11;
     --ui-danger: 239 68 68;
     --ui-info: 59 130 246;
-    --action-gradient: linear-gradient(105deg, #a60df3, #513bfa);
+    --accent-ink: #c296ff;
+    --field-line: #78738c;
+    --action-gradient: linear-gradient(105deg, #8b19dc, #5034e4);
     --value-gradient: linear-gradient(115deg, #fff 25%, #decaff 65%, #a9c7ff);
   }
 
   html[data-theme="light"] {
     color-scheme: light;
+    --accent-ink: #6525bd;
+    --field-line: #827993;
     --ui-bg: 255 255 255;
     --ui-surface: 248 248 253;
     --ui-surface-2: 242 241 249;
@@ -44,18 +48,20 @@
   }
 
   :where(a, button, input, textarea, select):focus-visible {
-    outline: 2px solid #c499ff;
+    outline: 3px solid var(--accent-ink);
     outline-offset: 3px;
   }
 
   :where(input[type="checkbox"], input[type="radio"], input[type="range"]) {
-    accent-color: #a347ff;
+    accent-color: rgb(var(--ui-primary));
   }
 
   body {
     background-color: rgb(var(--ui-bg));
     color: rgb(var(--ui-text));
-    font-family: 'DM Sans', sans-serif;
+    @apply font-sans;
+    line-height: 1.6;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -69,21 +75,42 @@
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 rounded-xl cursor-pointer select-none;
+  .icon-control {
+    @apply inline-flex shrink-0 items-center justify-center rounded-xl text-muted hover:text-primary hover:bg-surface-2 transition-colors;
+    width: 2.5rem;
+    height: 2.5rem;
   }
-  .btn.bg-primary, .action-fill {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl cursor-pointer select-none;
+    min-height: 2.75rem;
+    padding: .625rem 1.25rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s;
+  }
+  .btn > svg { flex-shrink: 0; width: 1.125rem; height: 1.125rem; }
+  .btn-sm { min-height: 2.5rem; padding: .5rem .875rem; font-size: .875rem; }
+  .btn-lg { min-height: 3rem; padding: .75rem 1.5rem; font-size: 1rem; }
+  .btn-primary { @apply text-white shadow-glow-sm; background-color: #6436d7; }
+  .btn-primary:hover { @apply shadow-glow; }
+  .btn-secondary { @apply bg-surface-2 text-text; }
+  .btn-secondary:hover { @apply bg-border; }
+  .btn-primary, .action-fill {
     background-image: var(--action-gradient);
   }
-  .btn.bg-primary:hover {
-    background-image: linear-gradient(105deg, #B127FF, #624AFF);
+  .btn-primary:hover {
+    background-image: linear-gradient(105deg, #9822dd, #5a40e9);
   }
-  .btn.bg-surface-2 {
+  .btn-secondary {
     border: 1px solid #403854;
     color: #fcfbff;
     background-image: linear-gradient(165deg, #ffffff08, transparent);
   }
-  .btn.bg-surface-2:hover { border-color: #9761d9; }
+  .btn-secondary:hover { border-color: #9761d9; }
   .btn:disabled { @apply opacity-50 cursor-not-allowed; }
 
   .card, .hero-stat {
@@ -178,23 +205,32 @@
 
   .input-field {
     background-color: #0d0d19;
-    border-color: #403854;
+    border-color: var(--field-line);
     @apply w-full min-w-0 border text-text placeholder-muted rounded-xl px-4 py-3
            text-sm transition-all duration-200
            focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
   }
 
+  .input-field {
+    min-height: 3rem;
+    line-height: 1.5;
+    font-size: 1rem;
+    transition-property: border-color, box-shadow, background-color;
+  }
+
   select.input-field {
+    appearance: none;
+    text-overflow: ellipsis;
     padding-right: 2.5rem;
-    background-image: linear-gradient(45deg, transparent 50%, #caa4ff 50%),
-                      linear-gradient(135deg, #caa4ff 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, var(--accent-ink) 50%),
+                      linear-gradient(135deg, var(--accent-ink) 50%, transparent 50%);
     background-position: right 1.25rem center, right .94rem center;
     background-size: .32rem .32rem;
     background-repeat: no-repeat;
   }
 
   .label {
-    @apply block text-sm font-medium text-muted mb-1.5;
+    @apply block text-sm font-semibold text-text;
   }
 
   .badge {
@@ -206,9 +242,30 @@
            transition-all duration-200 hover:text-text hover:bg-surface-2 cursor-pointer;
   }
 
+  .card-title {
+    @apply font-display text-lg font-bold text-text;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+    text-wrap: pretty;
+  }
+  .card-copy { @apply text-sm leading-relaxed text-muted; }
+  .action-link {
+    @apply inline-flex items-center gap-2 text-sm font-semibold;
+    min-height: 2.5rem;
+    color: var(--accent-ink);
+  }
+  .action-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .section-intro {
+    @apply mx-auto max-w-3xl text-muted leading-relaxed;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    text-wrap: pretty;
+  }
+  .section-wrap { @apply max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16; }
   .hero-title {
-    @apply font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-text tracking-tight mb-6;
-    line-height: 1.05;
+    @apply font-display font-extrabold text-text mb-6;
+    font-size: clamp(2rem, 5.1vw, 3.75rem);
+    letter-spacing: -.042em;
+    line-height: 1.12;
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -222,13 +279,13 @@
   [data-theme="light"] .page-surface {
     background-image: radial-gradient(ellipse 42rem 26rem at 50% 0%, #8b5cf610, transparent);
   }
-  [data-theme="light"] .btn.bg-surface-2 {
+  [data-theme="light"] .btn-secondary {
     color: rgb(var(--ui-text));
     border-color: rgb(var(--ui-border));
   }
   [data-theme="light"] .input-field {
     background-color: white;
-    border-color: #cdc8de;
+    border-color: var(--field-line);
   }
   [data-theme="light"] .input-field:focus { border-color: rgb(var(--ui-primary)); }
   [data-theme="light"] .input-field.border-danger { border-color: rgb(var(--ui-danger)); }
@@ -244,14 +301,17 @@
   }
 
   .section-title {
-    @apply font-display text-3xl sm:text-4xl md:text-5xl font-bold text-text tracking-tight;
-    line-height: 1.1;
+    @apply font-display font-extrabold text-text;
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    letter-spacing: -.035em;
+    line-height: 1.18;
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
 }
 
 @layer utilities {
+  .text-primary { color: var(--accent-ink); }
   .text-gradient {
     @apply bg-gradient-to-r from-[#C77CFF] via-[#80CAFF] to-[#8890FF] bg-clip-text text-transparent;
   }
@@ -272,3 +332,31 @@
 [data-theme="light"] .text-purple-300 { color: #6b21a8; }
 [data-theme="light"] :is(.text-emerald-300, .text-emerald-400) { color: #047047; }
 [data-theme="light"] .text-muted\/60 { color: rgb(var(--ui-muted)); }
+
+/* Keep interface labels readable on tinted surfaces. */
+:where(.card, footer, aside, header, main) :is(.text-muted\/40, .text-muted\/50, .text-muted\/60, .text-muted\/70) {
+  color: rgb(var(--ui-muted));
+}
+:where(.card, header, main) .text-primary\/70 { color: var(--accent-ink); }
+:where(.card, main) .input-field::placeholder { opacity: 1; }
+:where(main, aside, .card) :where(h1, h2, h3, p) { overflow-wrap: anywhere; }
+:where(main, .card) input[type="checkbox"]:not(.sr-only) {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+:where(main, .card) input[type="range"] { min-height: 1.75rem; }
+@media (max-width: 639px) {
+  .card:not(.overflow-x-auto):is(.p-6, .p-7, .p-8, .p-10) { padding: 1.25rem; }
+  .hero-stat { padding: 1rem .5rem; }
+  .hero-stat:last-child .hero-stat-value { letter-spacing: -.025em; }
+  .btn-lg { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

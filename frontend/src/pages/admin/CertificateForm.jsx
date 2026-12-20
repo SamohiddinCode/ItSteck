@@ -155,7 +155,7 @@ export default function CertificateForm({ certificate, onSuccess, onCancel }) {
 
       {errors.submit && <p className="text-sm text-danger">{errors.submit}</p>}
 
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button onClick={handleSubmit} loading={loading} className="flex-1">
           {certificate ? 'Save Changes' : 'Issue Certificate'}
         </Button>

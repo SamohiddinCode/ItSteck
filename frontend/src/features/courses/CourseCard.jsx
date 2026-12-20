@@ -7,7 +7,7 @@ export default function CourseCard({ course }) {
   const t = useT()
 
   return (
-    <Link to={`/courses/${course.id}`} className="group card p-6 flex flex-col gap-4 hover:border-primary/30 hover:shadow-glow-sm transition-all duration-300 block">
+    <Link to={`/courses/${course.id}`} className="group card p-6 h-full flex flex-col gap-4 hover:border-primary/30 hover:shadow-glow-sm transition-all duration-300">
       {/* Image */}
       <div className="w-full h-44 rounded-xl overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
         {course.image_url ? (
@@ -18,12 +18,12 @@ export default function CourseCard({ course }) {
       </div>
       {/* Content */}
       <div className="flex-1 flex flex-col gap-2">
-        <h3 className="font-display text-base font-semibold text-text group-hover:text-primary transition-colors line-clamp-2">
+        <h3 className="card-title group-hover:text-primary transition-colors line-clamp-2">
           {course.title}
         </h3>
-        <p className="text-muted text-sm leading-relaxed flex-1">{truncate(course.description, 100)}</p>
+        <p className="card-copy flex-1">{truncate(course.description, 100)}</p>
       </div>
-      <div className="flex items-center gap-1.5 text-primary text-sm font-medium">
+      <div className="action-link">
         {t('courses.learnMore')} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
       </div>
     </Link>

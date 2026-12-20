@@ -8,7 +8,7 @@ export default function Table({ columns, data, loading, emptyText }) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className="w-full min-w-[38rem] text-sm">
         <thead>
           <tr className="border-b border-border">
             {columns.map((col) => (
@@ -45,14 +45,14 @@ export default function Table({ columns, data, loading, emptyText }) {
 export function Pagination({ page, pages, onPage }) {
   if (pages <= 1) return null
   return (
-    <div className="flex items-center justify-center gap-1 pt-6">
+    <div className="flex flex-wrap items-center justify-center gap-1 pt-6">
       {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
         <button
-          key={p}
+          key={p} aria-current={p === page ? 'page' : undefined}
           onClick={() => onPage(p)}
           className={clsx(
-            'w-8 h-8 rounded-lg text-sm font-medium transition-colors',
-            p === page ? 'bg-primary text-white' : 'text-muted hover:text-text hover:bg-surface-2'
+            'w-10 h-10 rounded-lg text-sm font-medium transition-colors',
+            p === page ? 'action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'
           )}
         >
           {p}

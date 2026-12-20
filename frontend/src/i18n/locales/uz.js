@@ -1,5 +1,6 @@
 export default {
   common: {
+    close: 'Yopish',
     save: 'Saqlash',
     saveChanges: "O'zgarishlarni saqlash",
     cancel: 'Bekor qilish',
@@ -343,6 +344,9 @@ export default {
   },
 
   apply: {
+    consentStart: 'Shaxsiy maʼlumotlarimni qayta ishlashga roziman va',
+    policy: 'maxfiylik siyosatini',
+    consentEnd: ' qabul qilaman.',
     title: 'Ariza qoldirish',
     subtitle: "Formani to'ldiring — tez orada siz bilan bog'lanamiz.",
     name: 'Ism va familiya',

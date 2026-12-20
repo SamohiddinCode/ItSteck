@@ -139,17 +139,17 @@ export default function Business() {
   }
 
   return <div className="overflow-hidden">
-    <section className="relative px-6 py-24 md:py-32">
+    <section className="relative px-4 sm:px-6 py-16 md:py-24">
       <div className="absolute inset-0 pointer-events-none">
       <div className="absolute w-[700px] h-[430px] bg-primary/10 blur-[130px] rounded-full left-1/2 top-1/3 -translate-x-1/2" /></div>
       <div className="relative max-w-5xl mx-auto text-center">
         {c.intro && <p className="text-muted text-sm mb-4">{c.intro}</p>}
         <motion.div {...fadeUp()} className="hero-badge mb-7"><BriefcaseBusiness className="w-4 h-4" />{c.badge}</motion.div>
         <motion.h1 {...fadeUp(.1)} className="hero-title">{c.title}</motion.h1>
-        <motion.p {...fadeUp(.2)} className="text-muted text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-9">{c.sub}</motion.p>
+        <motion.p {...fadeUp(.2)} className="section-intro mb-9">{c.sub}</motion.p>
         <motion.div {...fadeUp(.3)} className="flex flex-col sm:flex-row gap-3 justify-center">
-      <button onClick={() => scrollTo('b2b-form')} className="btn bg-primary hover:bg-primary-hover text-white min-h-12 py-3 whitespace-normal px-7 shadow-glow">{c.discuss}<ArrowRight className="w-4 h-4" /></button>
-      <button onClick={() => scrollTo(c.assurances ? 'b2b-calculator' : 'b2b-programs')} className="btn bg-surface-2 hover:bg-border border border-border min-h-12 py-3 whitespace-normal px-7">{c.programs}</button></motion.div>
+      <button onClick={() => scrollTo('b2b-form')} className="btn btn-primary btn-lg">{c.discuss}<ArrowRight className="w-4 h-4" /></button>
+      <button onClick={() => scrollTo(c.assurances ? 'b2b-calculator' : 'b2b-programs')} className="btn btn-secondary btn-lg">{c.programs}</button></motion.div>
         {c.assurances && <p className="text-muted text-sm mt-6">{c.assurances.join(' · ')}</p>}
         <div className="grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 mt-14">{c.facts.map(([v,l],i)=>
       <motion.div key={v} {...fadeUp(.35+i*.06)} className="hero-stat">
@@ -158,34 +158,34 @@ export default function Business() {
       </div>
     </section>
 
-    <section className="max-w-7xl mx-auto px-6 py-24">
+    <section className="section-wrap">
       <SectionHead tag={c.audienceTag} title={c.audienceTitle} sub={c.audienceSub}/>
       <div className="grid lg:grid-cols-3 gap-6">{audiences.map(({icon:Icon,tag,title,text,bullets,target},i)=>
-      <motion.article key={title} {...fadeUp(i*.08)} className="card p-7 flex flex-col hover:border-primary/30 transition-colors">
+      <motion.article key={title} {...fadeUp(i*.08)} className="card p-7 flex flex-col">
       <div className="flex items-center gap-3 text-xs text-primary font-semibold mb-5"><span className="icon-tile w-10 h-10"><Icon className="w-5 h-5"/></span>{tag}</div>
-      <h3 className="font-display text-xl font-bold mb-3">{title}</h3>
-      <p className="text-muted text-sm leading-relaxed mb-6">{text}</p>
-      <ul className="space-y-3 mt-auto">{bullets.map(x=><li key={x} className="flex gap-2 text-sm text-muted"><Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"/>{x}</li>)}</ul>{target && <p className="text-muted text-sm mb-5">{target}</p>}<button onClick={() => request([1,2,0][i])} className="btn bg-surface-2 hover:bg-border min-h-10 py-2 whitespace-normal mt-7 text-sm">{c.custom}<ArrowRight className="w-4 h-4"/></button></motion.article>)}</div></section>
+      <h3 className="card-title mb-3">{title}</h3>
+      <p className="card-copy mb-6">{text}</p>
+      <ul className="space-y-3 mt-4 mb-6">{bullets.map(x=><li key={x} className="flex gap-2 text-sm text-muted"><Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"/>{x}</li>)}</ul>{target && <p className="text-muted text-sm mb-5">{target}</p>}<button onClick={() => request([1,2,0][i])} className="btn btn-secondary mt-auto">{c.custom}<ArrowRight className="w-4 h-4"/></button></motion.article>)}</div></section>
 
     <section className="border-y border-border/40 bg-surface/30">
-      <div className="max-w-7xl mx-auto px-6 py-24">
+      <div className="section-wrap">
       <SectionHead tag={c.formatTag} title={c.formatTitle} sub={c.formatSub}/>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">{benefits.map(([Icon,title,text],i)=>
       <motion.div key={title} {...fadeUp(i*.05)} className="card p-6"><span className="icon-tile h-10 w-10 mb-4"><Icon className="h-5 w-5" /></span>
-      <h3 className="font-display font-semibold mb-2">{title}</h3>
-      <p className="text-muted text-sm leading-relaxed">{text}</p></motion.div>)}</div></div></section>
+      <h3 className="card-title mb-2">{title}</h3>
+      <p className="card-copy">{text}</p></motion.div>)}</div></div></section>
 
-    <section id="b2b-programs" className="max-w-7xl mx-auto px-6 py-24 scroll-mt-24">
+    <section id="b2b-programs" className="section-wrap scroll-mt-24">
       <SectionHead tag={c.programTag} title={c.programTitle}/>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">{c.programList.map(([title,meta,items,team],i)=>
       <motion.article key={title} {...fadeUp(i*.07)} className="card p-6 flex flex-col">
-      <div className="icon-tile w-10 h-10 mb-5">{i===0?<Bot/>:i===1?<Laptop2/>:i===2?<ShieldCheck/>:<Sparkles/>}</div>{team && <p className="text-sm text-muted mb-3">{team}</p>}<h3 className="font-display font-bold text-lg min-h-14">{title}</h3>
+      <div className="icon-tile w-10 h-10 mb-5">{i===0?<Bot/>:i===1?<Laptop2/>:i===2?<ShieldCheck/>:<Sparkles/>}</div>{team && <p className="text-sm text-muted mb-3">{team}</p>}<h3 className="card-title">{title}</h3>
       <p className="text-primary text-xs font-semibold mt-3 mb-5">{meta}</p>
       <ul className="space-y-2.5 flex-1">{items.map(x=><li key={x} className="flex gap-2 text-muted text-sm"><Check className="w-4 h-4 text-primary shrink-0"/>{x}</li>)}</ul>
-      <button onClick={() => request(i)} className="btn bg-primary hover:bg-primary-hover text-white min-h-10 py-2 whitespace-normal mt-6 text-sm">{c.proposal ?? c.discuss}</button></motion.article>)}</div></section>
+      <button onClick={() => request(i)} className="btn btn-primary mt-6">{c.proposal ?? c.discuss}</button></motion.article>)}</div></section>
 
     <section id="b2b-calculator" className="scroll-mt-24 border-y border-border/40 bg-surface/30">
-      <div className="max-w-6xl mx-auto px-6 py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <SectionHead tag={c.calcTag} title={c.calcTitle} sub={c.calcSub}/>
       <div className="grid lg:grid-cols-2 gap-6">
       <motion.div {...fadeUp()} className="card p-7 space-y-7">
@@ -206,7 +206,7 @@ export default function Business() {
             {teamPresets.map(n => (
               <button type="button" key={n} aria-pressed={people === n}
                 onClick={() => setPeople(n)}
-                className={`btn min-h-10 px-2 text-sm ${people === n ? 'bg-primary text-white' : 'bg-surface-2 hover:bg-border'}`}>
+                className={`btn btn-sm px-2 ${people === n ? 'btn-primary' : 'btn-secondary'}`}>
                 {n} {c.unit}
               </button>
             ))}
@@ -229,17 +229,17 @@ export default function Business() {
       {c.capacityHint && <p className="text-muted text-xs mt-3">{c.capacityHint.replace('{max}', estimatedGroupCapacity)}</p>}
       <p className="flex gap-2 text-sm text-emerald-400 mt-5"><Check className="w-4 h-4"/>{c.report}</p>
     {c.nda && <p className="text-sm mt-3">{c.nda}</p>}
-    <button onClick={() => request(direction, people <= 10 ? '5–10' : people <= 25 ? '11–25' : people <= 50 ? '26–50' : '50+')} className="btn bg-primary hover:bg-primary-hover text-white min-h-11 py-3 whitespace-normal w-full mt-7">{c.requestCalc}</button>{c.response && <p className="mt-4 text-sm text-muted">{c.response}</p>}</motion.div></div></div></section>
+    <button onClick={() => request(direction, people <= 10 ? '5–10' : people <= 25 ? '11–25' : people <= 50 ? '26–50' : '50+')} className="btn btn-primary w-full mt-7">{c.requestCalc}</button>{c.response && <p className="mt-4 text-sm text-muted">{c.response}</p>}</motion.div></div></div></section>
 
-    <section className="max-w-7xl mx-auto px-6 py-24">
+    <section className="section-wrap">
       <SectionHead tag={c.stepsTag} title={c.stepsTitle}/>
-      <div className="grid md:grid-cols-5 gap-4">{c.steps.map(([n,title,text],i)=>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">{c.steps.map(([n,title,text],i)=>
       <motion.div key={n} {...fadeUp(i*.06)} className="card p-5"><span className="font-display text-2xl font-bold metric-value">{n}</span>
-      <h3 className="font-display font-semibold mt-4 mb-2">{title}</h3>
-      <p className="text-muted text-sm leading-relaxed">{text}</p></motion.div>)}</div></section>
+      <h3 className="card-title mt-4 mb-2">{title}</h3>
+      <p className="card-copy">{text}</p></motion.div>)}</div></section>
 
-    <section id="b2b-form" className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24">
-      <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start">
+    <section id="b2b-form" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 scroll-mt-24">
+      <div className="grid lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-10 items-start">
       <motion.div {...fadeUp()}>
       <p className="section-label">{c.formTag}</p>
       <h2 className="section-title mb-5">{c.formTitle}</h2>
@@ -267,18 +267,18 @@ export default function Business() {
       <Select label={c.wish} value={form.wish} onChange={e=>setForm({...form,wish:+e.target.value})}>{wishes.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></div>
       <Input label={c.alternate} value={form.alternate} onChange={e=>setForm({...form,alternate:e.target.value})}/>
     <Input label={c.notes} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/>
-    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full whitespace-normal h-auto min-h-12 py-3">{loading && c.sending ? c.sending : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
+    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full">{loading && c.sending ? c.sending : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
 
-    <section className="max-w-4xl mx-auto px-6 py-24">
+    <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <SectionHead tag={c.faqTag} title={c.faqTitle}/>
       <div className="space-y-3">{c.faqs.map(([q,a],i)=>
       <div key={q} className="card overflow-hidden">
-      <button onClick={()=>setFaq(faq===i?-1:i)} className="w-full flex justify-between gap-4 text-left p-5 font-medium">{q}<ChevronDown className={`w-5 h-5 text-primary shrink-0 transition-transform ${faq===i?'rotate-180':''}`}/></button>{faq===i&&<motion.p initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} className="px-5 pb-5 text-muted text-sm leading-relaxed">{a}</motion.p>}</div>)}</div></section>
+      <button aria-expanded={faq === i} onClick={()=>setFaq(faq===i?-1:i)} className="w-full flex justify-between gap-4 text-left p-5 font-medium">{q}<ChevronDown className={`w-5 h-5 text-primary shrink-0 transition-transform ${faq===i?'rotate-180':''}`}/></button>{faq===i&&<motion.p initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} className="px-5 pb-5 card-copy">{a}</motion.p>}</div>)}</div></section>
 
     <section className="max-w-6xl mx-auto px-6 pb-16">
       <motion.div {...fadeUp()} className="card glow-border p-10 md:p-14 text-center bg-gradient-to-br from-primary/10 to-surface">
-      <h2 className="font-display text-3xl md:text-4xl font-bold max-w-3xl mx-auto">{c.cta}</h2>
+      <h2 className="section-title max-w-3xl mx-auto">{c.cta}</h2>
       <p className="text-muted mt-4 mb-7">{c.ctaSub}</p>
-      <button onClick={() => scrollTo('b2b-form')} className="btn bg-primary hover:bg-primary-hover text-white min-h-12 py-3 whitespace-normal px-8 shadow-glow">{c.discuss}<ArrowRight className="w-4 h-4"/></button></motion.div></section>
+      <button onClick={() => scrollTo('b2b-form')} className="btn btn-primary btn-lg">{c.discuss}<ArrowRight className="w-4 h-4"/></button></motion.div></section>
   </div>
 }

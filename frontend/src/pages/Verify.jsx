@@ -45,7 +45,7 @@ export default function Verify() {
   }, [])
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-20">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
         <div className="icon-tile w-14 h-14 mx-auto mb-6">
           <ShieldCheck className="w-7 h-7 text-primary" />
@@ -115,11 +115,11 @@ export default function Verify() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href={certificateService.pdfUrl(result.code)} target="_blank" rel="noreferrer"
-                  className="btn bg-primary hover:bg-primary-hover text-white h-11 px-6 text-sm rounded-xl flex-1">
+                  className="btn btn-primary flex-1">
                   <FileText className="w-4 h-4" /> {t('verify.openPdf')}
                 </a>
                 <a href={certificateService.pdfUrl(result.code, { download: true })}
-                  className="btn bg-surface-2 hover:bg-border text-text border border-border h-11 px-6 text-sm rounded-xl flex-1">
+                  className="btn btn-secondary flex-1">
                   <Download className="w-4 h-4" /> {t('verify.download')}
                 </a>
               </div>

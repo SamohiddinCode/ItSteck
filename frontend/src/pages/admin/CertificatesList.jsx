@@ -90,17 +90,17 @@ export default function CertificatesList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <a href={certificateService.pdfUrl(row.code)} target="_blank" rel="noreferrer"
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-primary/10 transition-colors"
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-primary hover:bg-primary/10 transition-colors"
             title="Open PDF">
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-4 h-4" />
           </a>
           <button onClick={() => setModal({ open: true, certificate: row })}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors">
-            <Pencil className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors">
-            <Trash2 className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       )
@@ -110,7 +110,7 @@ export default function CertificatesList() {
   return (
     <div>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between mb-8">
+        className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="page-title">Certificates</h1>
           <p className="text-muted mt-1">{data.total} issued</p>

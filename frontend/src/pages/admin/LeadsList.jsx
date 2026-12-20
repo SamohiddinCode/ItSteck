@@ -52,7 +52,7 @@ function StatusModal({ lead, onClose, onSave }) {
       </Select>
       <Textarea label="Notes (optional)" value={notes}
         onChange={(e) => setNotes(e.target.value)} placeholder="Add notes..." rows={3} />
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button onClick={handleSave} loading={loading} className="flex-1">Save</Button>
         <Button variant="secondary" onClick={onClose} className="flex-1">Cancel</Button>
       </div>
@@ -128,12 +128,12 @@ export default function LeadsList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal(row)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors">
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors">
             <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors">
-            <Trash2 className="w-3.5 h-3.5" />
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       )
@@ -143,7 +143,7 @@ export default function LeadsList() {
   return (
     <div>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between mb-8">
+        className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="page-title">Leads CRM</h1>
           <p className="text-muted mt-1">{data.total} total leads</p>

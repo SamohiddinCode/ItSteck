@@ -1,5 +1,6 @@
 export default {
   common: {
+    close: 'Close',
     save: 'Save',
     saveChanges: 'Save Changes',
     cancel: 'Cancel',
@@ -343,6 +344,9 @@ export default {
   },
 
   apply: {
+    consentStart: 'I consent to the processing of my personal data and accept the',
+    policy: 'privacy policy',
+    consentEnd: '.',
     title: 'Apply Now',
     subtitle: "Fill out the form and we'll be in touch shortly.",
     name: 'Full Name',

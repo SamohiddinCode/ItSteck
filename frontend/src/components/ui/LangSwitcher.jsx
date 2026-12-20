@@ -30,7 +30,7 @@ export default function LangSwitcher({ align = 'right', className }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={t('lang.label')}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-sm font-medium
+        className="inline-flex items-center gap-1.5 h-10 px-2 rounded-xl text-sm font-medium
                    text-muted hover:text-text hover:bg-surface-2 transition-colors"
       >
         <Globe className="w-4 h-4" />
@@ -51,7 +51,7 @@ export default function LangSwitcher({ align = 'right', className }) {
           >
             {LANGUAGES.map((l) => (
               <button
-                key={l.code}
+                aria-pressed={l.code === lang} key={l.code}
                 type="button"
                 onClick={() => { setLang(l.code); setOpen(false) }}
                 className={clsx(

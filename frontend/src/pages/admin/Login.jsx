@@ -38,7 +38,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-bg bg-noise flex items-center justify-center px-6">
+    <div className="min-h-screen bg-bg bg-noise flex items-center justify-center px-4 pt-20 pb-10">
       {/* bg glow */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[100px]" />
@@ -74,17 +74,17 @@ export default function Login() {
               autoFocus
             />
             <div className="flex flex-col gap-1.5">
-              <label className="label">{t('login.password')}</label>
+              <label htmlFor="login-password" className="label">{t('login.password')}</label>
               <div className="relative">
                 <input
-                  type={showPass ? 'text' : 'password'}
+                  id="login-password" type={showPass ? 'text' : 'password'}
                   placeholder="••••••••"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   className="input-field pr-12"
                 />
                 <button type="button" onClick={() => setShowPass(!showPass)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-text transition-colors">
+                  aria-label={t('login.password')} aria-pressed={showPass} className="icon-control absolute right-1 top-1/2 -translate-y-1/2">
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>

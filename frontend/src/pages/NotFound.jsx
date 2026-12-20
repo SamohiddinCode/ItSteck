@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="font-display text-8xl font-bold text-gradient mb-4">404</p>
       <h1 className="section-title mb-3">{t('notFound.title')}</h1>
       <p className="text-muted mb-8">{t('notFound.text')}</p>
-      <Link to="/" className="btn bg-primary hover:bg-primary-hover text-white h-10 px-6 text-sm">
+      <Link to="/" className="btn btn-primary">
         {t('notFound.home')}
       </Link>
     </div>

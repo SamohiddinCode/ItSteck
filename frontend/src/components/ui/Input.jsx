@@ -1,9 +1,12 @@
+import { useId } from 'react'
 import clsx from 'clsx'
 
 export default function Input({ label, error, className, ...props }) {
+  const generated = useId()
+  const id = props.id ?? generated
   return (
-    <div className="flex flex-col gap-1.5">
-      {label && <label className="label">{label}</label>}
+    <div className="flex min-w-0 flex-col gap-1.5">
+      {label && <label htmlFor={id} className="label">{label}</label>}
       <input
         className={clsx(
           'input-field',
@@ -11,16 +14,19 @@ export default function Input({ label, error, className, ...props }) {
           className
         )}
         {...props}
+        id={id} aria-invalid={!!error} aria-describedby={error ? generated + '-error' : props['aria-describedby']}
       />
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p id={generated + '-error'} role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   )
 }
 
 export function Textarea({ label, error, className, ...props }) {
+  const generated = useId()
+  const id = props.id ?? generated
   return (
-    <div className="flex flex-col gap-1.5">
-      {label && <label className="label">{label}</label>}
+    <div className="flex min-w-0 flex-col gap-1.5">
+      {label && <label htmlFor={id} className="label">{label}</label>}
       <textarea
         className={clsx(
           'input-field resize-none',
@@ -29,23 +35,27 @@ export function Textarea({ label, error, className, ...props }) {
         )}
         rows={4}
         {...props}
+        id={id} aria-invalid={!!error} aria-describedby={error ? generated + '-error' : props['aria-describedby']}
       />
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p id={generated + '-error'} role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   )
 }
 
 export function Select({ label, error, children, className, ...props }) {
+  const generated = useId()
+  const id = props.id ?? generated
   return (
-    <div className="flex flex-col gap-1.5">
-      {label && <label className="label">{label}</label>}
+    <div className="flex min-w-0 flex-col gap-1.5">
+      {label && <label htmlFor={id} className="label">{label}</label>}
       <select
         className={clsx('input-field appearance-none', error && 'border-danger', className)}
         {...props}
+        id={id} aria-invalid={!!error} aria-describedby={error ? generated + '-error' : props['aria-describedby']}
       >
         {children}
       </select>
-      {error && <p className="text-xs text-danger">{error}</p>}
+      {error && <p id={generated + '-error'} role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   )
 }

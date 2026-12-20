@@ -39,7 +39,7 @@ export default function CareerTest() {
   const restart = () => { setAnswers([]); setStep(0) }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-20">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       {justApplied && !finished && (
         <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
           className="flex items-start gap-3 rounded-xl border border-success/20 bg-success/10 px-4 py-3.5 mb-10">
@@ -134,11 +134,9 @@ function Result({ answers, courses, lang, t, onRestart }) {
       )}
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <Link to="/apply" className="flex-1">
-          <Button size="lg" className="w-full">
+        <Link to="/apply" className="btn btn-primary btn-lg flex-1">
             {t('test.apply')} <ArrowRight className="w-4 h-4" />
-          </Button>
-        </Link>
+          </Link>
         <Button variant="secondary" size="lg" onClick={onRestart} className="flex-1">
           <RotateCcw className="w-4 h-4" /> {t('test.restart')}
         </Button>

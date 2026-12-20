@@ -23,7 +23,7 @@ function Heading({ copy: [label, title, description] }) {
   return <div className="max-w-3xl mx-auto mb-10 text-center">
     <p className="section-label">{label}</p>
     <h2 className="section-title mb-4">{title}</h2>
-    <p className="text-muted leading-relaxed">{description}</p>
+    <p className="section-intro">{description}</p>
   </div>
 }
 
@@ -55,7 +55,7 @@ export default function Landing() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 py-24">
+      <section className="relative flex items-center justify-center px-4 sm:px-6 pt-16 md:pt-24 pb-12 md:pb-16">
         {/* bg glow */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#7814B9]/[0.15] rounded-full blur-[120px]" />
@@ -72,15 +72,15 @@ export default function Landing() {
             {beforeAccent}<span className="text-gradient">{c.titleAccent}</span>{afterAccent}
           </motion.h1>
 
-          <motion.p {...fadeUp(0.3)} className="text-muted text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto mb-10">
+          <motion.p {...fadeUp(0.3)} className="section-intro mb-9">
             {t('landing.subtitle')}
           </motion.p>
 
           <motion.div {...fadeUp(0.4)} className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/courses" className="btn bg-primary hover:bg-primary-hover text-white h-12 px-8 text-base shadow-glow hover:shadow-glow">
+            <Link to="/courses" className="btn btn-primary btn-lg">
               {t('landing.browse')} <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/apply" className="btn bg-surface-2 hover:bg-border text-text border border-border h-12 px-8 text-base">
+            <Link to="/apply" className="btn btn-secondary btn-lg">
               {t('landing.apply')} <ChevronRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -97,47 +97,47 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <Heading copy={c.journey} />
         <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {c.steps.map(([step, title, description], i) => {
             const StepIcon = stepIcons[i]
             return (
-              <li key={step} className="card p-5">
+              <li key={step} className="card p-5 sm:last:col-span-2 lg:last:col-span-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="icon-tile h-10 w-10">
                     <StepIcon aria-hidden="true" size={20} strokeWidth={1.7} />
                   </span>
                   <p className="text-xs text-primary tracking-widest font-bold">{step}</p>
                 </div>
-                <h3 className="font-display font-bold my-3">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{description}</p>
-                {i === 0 && <Link className="inline-flex gap-2 items-center mt-4 text-primary font-semibold" to="/test">{c.test}<ArrowRight size={16}/></Link>}
+                <h3 className="card-title my-3">{title}</h3>
+                <p className="card-copy">{description}</p>
+                {i === 0 && <Link className="action-link mt-3" to="/test">{c.test}<ArrowRight size={16}/></Link>}
               </li>
             )
           })}
         </ol>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <Heading copy={c.why} />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {c.features.map(([title, description], i) => {
             const Icon = icons[i]
             return <article key={title} className="card p-7">
               <span className="icon-tile h-10 w-10 mb-5"><Icon className="h-5 w-5" /></span>
-              <h3 className="font-display font-bold text-lg mb-2">{title}</h3>
-              <p className="text-muted leading-relaxed">{description}</p>
+              <h3 className="card-title mb-2">{title}</h3>
+              <p className="card-copy">{description}</p>
             </article>
           })}
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <Heading copy={c.classes} />
         <div className="grid lg:grid-cols-3 gap-8 items-center">
           <Checklist items={c.points} />
-          <div className="lg:col-span-2 overflow-x-auto card">
+          <div className="lg:col-span-2 overflow-x-auto card" tabIndex={0} role="region" aria-label={c.classes[1]}>
             <table className="w-full min-w-[580px] text-sm text-left" aria-label={c.classes[1]}>
               <thead><tr>{c.comparison[0].map(label => <th scope="col" key={label} className="p-4 text-xs last:text-primary">{label}</th>)}</tr></thead>
               <tbody>{c.comparison.slice(1).map(([label, other, academy]) => (
@@ -152,7 +152,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="section-wrap">
         <Heading copy={c.formats} />
         <div className="grid lg:grid-cols-3 gap-6">
           {c.plans.map((plan, i) => (
@@ -161,9 +161,9 @@ export default function Landing() {
                 {plan.size}{i === 1 && <span>{c.popular}</span>}
               </div>
               <h3 className="text-2xl font-display font-bold">{plan.title}</h3>
-              <p className="text-muted">{plan.description}</p>
+              <p className="card-copy">{plan.description}</p>
               <Checklist items={plan.items} />
-              <Link to="/apply" className="btn bg-primary hover:bg-primary-hover text-white h-12 mt-auto">{c.apply}</Link>
+              <Link to="/apply" className="btn btn-primary btn-lg mt-auto">{c.apply}</Link>
             </article>
           ))}
         </div>
@@ -171,10 +171,10 @@ export default function Landing() {
 
       {/* Teachers */}
       {teachers.length > 0 && (
-        <section className="max-w-7xl mx-auto px-6 py-24 border-t border-border/30">
+        <section className="section-wrap border-t border-border/30">
           <motion.div {...fadeUp()} className="text-center mb-16">
             <h2 className="section-title mb-4">{t('landing.teachers.heading')}</h2>
-            <p className="text-muted text-lg max-w-xl mx-auto">{t('landing.teachers.sub')}</p>
+            <p className="section-intro">{t('landing.teachers.sub')}</p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {teachers.map((teacher, i) => (
@@ -204,13 +204,13 @@ export default function Landing() {
 
       {/* Featured courses */}
       {courses.length > 0 && (
-        <section className="max-w-7xl mx-auto px-6 py-24 border-t border-border/30">
-          <motion.div {...fadeUp()} className="flex items-end justify-between mb-12">
+        <section className="section-wrap border-t border-border/30">
+          <motion.div {...fadeUp()} className="flex flex-wrap gap-3 items-end justify-between mb-10">
             <div>
               <h2 className="section-title mb-2">{t('landing.featured.heading')}</h2>
               <p className="text-muted">{t('landing.featured.sub')}</p>
             </div>
-            <Link to="/courses" className="hidden md:flex items-center gap-2 text-primary hover:text-primary-hover text-sm font-medium transition-colors">
+            <Link to="/courses" className="action-link">
               {t('landing.featured.viewAll')} <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -225,11 +225,11 @@ export default function Landing() {
       )}
 
       {/* CTA */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
+      <section className="section-wrap">
         <motion.div {...fadeUp()} className="relative card p-6 md:p-16 text-center overflow-hidden glow-border">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
           <div className="relative"><Heading copy={c.mission} /></div>
-          <Link to="/apply" className="btn bg-primary hover:bg-primary-hover text-white h-12 px-10 text-base shadow-glow relative">
+          <Link to="/apply" className="btn btn-primary btn-lg relative">
             {c.apply} <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>

@@ -86,7 +86,7 @@ export default function UserForm({ user, onSuccess, onCancel }) {
 
       {errors.submit && <p className="text-sm text-danger">{errors.submit}</p>}
 
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button type="submit" loading={loading} className="flex-1">
           {isEdit ? 'Save Changes' : 'Create User'}
         </Button>
