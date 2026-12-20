@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronRight, Zap, Globe, Users, Briefcase, Video, Clock, User } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Zap, Globe, Users, Briefcase, Video, Clock, User, Star, Monitor, Rocket, GraduationCap } from 'lucide-react'
 import { courseService } from '@/services/courseService'
 import { teacherService } from '@/services/teacherService'
 import CourseCard from '@/features/courses/CourseCard'
@@ -16,6 +16,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.55, delay, ease: [0.25, 0.1, 0.25, 1] },
 })
 
+const stepIcons = [Star, Monitor, Rocket, Briefcase, GraduationCap]
 const icons = [Video, Zap, Briefcase, Users, Globe, Clock]
 
 function Heading({ copy: [label, title, description] }) {
@@ -99,14 +100,22 @@ export default function Landing() {
       <section className="max-w-7xl mx-auto px-6 py-16">
         <Heading copy={c.journey} />
         <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {c.steps.map(([step, title, description], i) => (
-            <li key={step} className="card p-5">
-              <p className="text-xs text-primary tracking-widest font-bold">{step}</p>
-              <h3 className="font-display font-bold my-3">{title}</h3>
-              <p className="text-sm leading-relaxed text-muted">{description}</p>
-              {i === 0 && <Link className="inline-flex gap-2 items-center mt-4 text-primary font-semibold" to="/test">{c.test}<ArrowRight size={16}/></Link>}
-            </li>
-          ))}
+          {c.steps.map(([step, title, description], i) => {
+            const StepIcon = stepIcons[i]
+            return (
+              <li key={step} className="card p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-purple-600/20 ring-1 ring-inset ring-purple-400/20 text-purple-400">
+                    <StepIcon aria-hidden="true" size={20} strokeWidth={1.7} />
+                  </span>
+                  <p className="text-xs text-primary tracking-widest font-bold">{step}</p>
+                </div>
+                <h3 className="font-display font-bold my-3">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted">{description}</p>
+                {i === 0 && <Link className="inline-flex gap-2 items-center mt-4 text-primary font-semibold" to="/test">{c.test}<ArrowRight size={16}/></Link>}
+              </li>
+            )
+          })}
         </ol>
       </section>
 
