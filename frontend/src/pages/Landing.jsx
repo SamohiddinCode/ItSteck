@@ -62,7 +62,7 @@ export default function Landing() {
           <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-indigo-900/5 rounded-full blur-[100px]" />
         </div>
 
-        <div className="relative max-w-4xl mx-auto text-center">
+        <div className="relative w-full max-w-4xl mx-auto text-center">
           <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 border border-primary/30 bg-[#530987]/40 rounded-full px-4 py-1.5 text-[#E3C5FF] text-sm font-medium mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse2" />
             {t('landing.badge')}
@@ -86,11 +86,11 @@ export default function Landing() {
           </motion.div>
 
           {/* Stats row */}
-          <motion.div {...fadeUp(0.5)} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16 pt-10 border-t border-transparent">
+          <motion.div {...fadeUp(0.5)} className="mt-14 grid gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {c.stats.map(([value, label]) => (
-              <div key={label} className="text-center bg-gradient-to-b from-[#141422] to-[#0E0E1A]">
-                <p className="font-display text-base sm:text-xl font-bold text-text break-words">{value}</p>
-                <p className="text-muted text-sm mt-0.5">{label}</p>
+              <div key={label} className="hero-stat">
+                <p className="hero-stat-value">{value}</p>
+                <p className="text-muted text-xs leading-5 sm:text-sm">{label}</p>
               </div>
             ))}
           </motion.div>

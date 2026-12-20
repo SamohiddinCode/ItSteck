@@ -39,6 +39,52 @@
     @apply bg-surface border border-border rounded-2xl;
   }
 
+  .hero-stat {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: 2.5rem auto;
+    gap: .375rem;
+    padding: 1.375rem .625rem;
+    text-align: center;
+    text-wrap: balance;
+    border-radius: 1.125rem;
+    border: 1px solid transparent;
+    background:
+      radial-gradient(ellipse at 50% 0%, #8841fa1c, transparent 75%) padding-box,
+      linear-gradient(165deg, #181628, #0e0e1a) padding-box,
+      linear-gradient(145deg, #544174, #2b2642 42%, #242137 78%, #39304f) border-box;
+    box-shadow: 0 8px 24px #03020c40;
+  }
+
+  .hero-stat-value {
+    @apply font-display font-bold;
+    align-self: center;
+    font-size: clamp(1.5rem, 18cqw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    color: #fcfbff;
+    background: linear-gradient(115deg, #fff 25%, #decaff 65%, #a9c7ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-stat:nth-child(3) .hero-stat-value {
+    @apply font-sans;
+    font-size: clamp(1rem, 13cqw, 1.5rem);
+  }
+
+  .hero-stat:lang(en):nth-child(3) .hero-stat-value {
+    font-size: clamp(.8125rem, 10cqw, 1.1875rem);
+  }
+
+  .hero-stat:last-child .hero-stat-value {
+    @apply font-sans;
+    font-size: clamp(.6875rem, 8.6cqw, 1rem);
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+  }
+
   .input-field {
     @apply w-full bg-surface-2 border border-border text-text placeholder-muted rounded-xl px-4 py-3
            text-sm transition-all duration-200
