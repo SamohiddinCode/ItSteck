@@ -103,17 +103,17 @@ export default function UsersList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal({ open: true, user: row })} title="Edit"
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            className="icon-control" aria-label="Edit">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleToggleActive(row)} disabled={busy === row.id || row.id === me?.id}
             title={row.is_active ? 'Deactivate' : 'Activate'}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors disabled:opacity-30 disabled:hover:bg-transparent">
+            className="icon-control disabled:opacity-30 disabled:hover:bg-transparent">
             {row.is_active ? <Ban className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
           </button>
           <button onClick={() => handleDelete(row)} disabled={busy === row.id || row.id === me?.id}
             title="Delete"
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors disabled:opacity-30 disabled:hover:bg-transparent" aria-label="Delete">
+            className="icon-control destructive disabled:opacity-30 disabled:hover:bg-transparent" aria-label="Delete">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>

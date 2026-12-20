@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
@@ -9,6 +10,8 @@ initTheme()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ErrorBoundary><App /></ErrorBoundary>
+    <MotionConfig reducedMotion="user">
+      <ErrorBoundary><App /></ErrorBoundary>
+    </MotionConfig>
   </React.StrictMode>
 )

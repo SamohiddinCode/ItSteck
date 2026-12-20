@@ -66,7 +66,7 @@ export default function PromotionsList() {
       render: (row) => (
         <div className="flex items-center gap-3">
           {row.discount
-            ? <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white flex-shrink-0">{row.discount}</span>
+            ? <span className="discount-badge flex-shrink-0">{row.discount}</span>
             : <Tag className="w-4 h-4 text-muted/40 flex-shrink-0" />}
           <div className="min-w-0">
             <p className="font-medium text-text line-clamp-1">{row.text}</p>
@@ -84,7 +84,7 @@ export default function PromotionsList() {
       render: (row) => {
         const s = state(row)
         return (
-          <button onClick={() => toggleActive(row)} title="Click to switch on/off">
+          <button onClick={() => toggleActive(row)} className="inline-flex items-center min-h-10" title="Click to switch on/off">
             <Badge variant={s.variant}>{s.label}</Badge>
           </button>
         )
@@ -106,11 +106,11 @@ export default function PromotionsList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal({ open: true, promotion: row })}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            className="icon-control" aria-label="Edit">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            className="icon-control destructive" aria-label="Delete">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>

@@ -76,7 +76,7 @@ export default function Landing() {
             {t('landing.subtitle')}
           </motion.p>
 
-          <motion.div {...fadeUp(0.4)} className="flex flex-col sm:flex-row gap-4 justify-center">
+          <motion.div {...fadeUp(0.4)} className="hero-actions">
             <Link to="/courses" className="btn btn-primary btn-lg">
               {t('landing.browse')} <ArrowRight className="w-4 h-4" />
             </Link>
@@ -137,8 +137,8 @@ export default function Landing() {
         <Heading copy={c.classes} />
         <div className="grid lg:grid-cols-3 gap-8 items-center">
           <Checklist items={c.points} />
-          <div className="lg:col-span-2 overflow-x-auto card" tabIndex={0} role="region" aria-label={c.classes[1]}>
-            <table className="w-full min-w-[580px] text-sm text-left" aria-label={c.classes[1]}>
+          <div className="lg:col-span-2 overflow-hidden card">
+            <table className="hidden sm:table w-full text-sm text-left" aria-label={c.classes[1]}>
               <thead><tr>{c.comparison[0].map(label => <th scope="col" key={label} className="p-4 text-xs last:text-primary">{label}</th>)}</tr></thead>
               <tbody>{c.comparison.slice(1).map(([label, other, academy]) => (
                 <tr key={label} className="border-t border-border">
@@ -148,6 +148,21 @@ export default function Landing() {
                 </tr>
               ))}</tbody>
             </table>
+            <dl className="sm:hidden divide-y divide-border">
+              {c.comparison.slice(1).map(([label, other, academy]) => (
+                <div key={label} className="p-5">
+                  <dt className="card-title mb-3">{label}</dt>
+                  <dd className="card-copy">
+                    <span className="block text-xs font-semibold mb-1">{c.comparison[0][1]}</span>
+                    {other}
+                  </dd>
+                  <dd className="mt-3 text-sm leading-relaxed">
+                    <span className="block text-xs font-semibold text-primary mb-1">{c.comparison[0][2]}</span>
+                    {academy}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -160,7 +175,7 @@ export default function Landing() {
               <div className="flex flex-wrap justify-between gap-2 text-sm text-primary font-semibold">
                 {plan.size}{i === 1 && <span>{c.popular}</span>}
               </div>
-              <h3 className="text-2xl font-display font-bold">{plan.title}</h3>
+              <h3 className="card-title">{plan.title}</h3>
               <p className="card-copy">{plan.description}</p>
               <Checklist items={plan.items} />
               <Link to="/apply" className="btn btn-primary btn-lg mt-auto">{c.apply}</Link>

@@ -58,7 +58,7 @@ function PromoItem({ promo }) {
     <>
       <Tag className="w-3.5 h-3.5 text-primary flex-shrink-0" />
       {promo.discount && (
-        <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">
+        <span className="discount-badge">
           {promo.discount}
         </span>
       )}

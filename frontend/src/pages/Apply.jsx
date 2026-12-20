@@ -74,7 +74,7 @@ export default function Apply() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
         <div className="text-center mb-10">
           <h1 className="section-title mb-3">{t('apply.title')}</h1>
-          <p className="text-muted">{t('apply.subtitle')}</p>
+          <p className="section-intro">{t('apply.subtitle')}</p>
         </div>
 
         <div className="card p-8 flex flex-col gap-5">
@@ -112,7 +112,7 @@ export default function Apply() {
             </Select>
           )}
           {errors.submit && <p className="text-sm text-danger">{t(errors.submit)}</p>}
-          <label className="flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer">
+          <label className="consent-row">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-violet-600" />
             <span>{t('apply.consentStart')} <Link to="/privacy" className="text-primary underline underline-offset-2">{t('apply.policy')}</Link>{t('apply.consentEnd')}</span>
           </label>

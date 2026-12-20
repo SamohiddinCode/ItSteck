@@ -47,8 +47,8 @@ export default function Dashboard() {
       {!loading && stats && (
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="card p-6">
-          <h2 className="font-display text-base font-semibold text-text mb-6">{t('admin.dashboard.pipeline')}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <h2 className="card-title mb-6">{t('admin.dashboard.pipeline')}</h2>
+          <div className="grid min-[380px]:grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { key: 'new', color: 'bg-info' },
               { key: 'contacted', color: 'bg-warning' },

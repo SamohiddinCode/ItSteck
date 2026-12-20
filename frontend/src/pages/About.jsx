@@ -111,8 +111,8 @@ export default function About() {
           <div className="relative max-w-3xl mx-auto">
             <span className="icon-tile w-11 h-11 mx-auto mb-5"><Award className="w-5 h-5" aria-hidden="true" /></span>
             <h2 className="section-title mb-4">{c.start}</h2>
-            <p className="text-muted leading-relaxed mb-10">{c.prompt}</p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <p className="section-intro mb-9">{c.prompt}</p>
+            <div className="hero-actions">
               <Link to="/test" className="btn btn-primary btn-lg">
                 {c.find}<ArrowRight className="w-4 h-4" />
               </Link>

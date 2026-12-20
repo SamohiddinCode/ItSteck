@@ -56,7 +56,7 @@ export default function CareerTest() {
           <Compass className="w-7 h-7 text-primary" />
         </div>
         <h1 className="section-title mb-3">{t('test.title')}</h1>
-        <p className="text-muted text-lg">{t('test.subtitle')}</p>
+        <p className="section-intro">{t('test.subtitle')}</p>
       </motion.div>
 
       {!finished ? (
@@ -67,7 +67,7 @@ export default function CareerTest() {
             </span>
             {step > 0 && (
               <button onClick={() => setStep((s) => s - 1)}
-                className="text-muted hover:text-text text-sm flex items-center gap-1.5 transition-colors">
+                className="action-link">
                 <ArrowLeft className="w-3.5 h-3.5" /> {t('test.back')}
               </button>
             )}
@@ -82,7 +82,7 @@ export default function CareerTest() {
           <AnimatePresence mode="wait">
             <motion.div key={question.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.2 }}>
-              <h2 className="font-display text-xl font-semibold text-text mb-6">
+              <h2 className="card-title mb-6">
                 {question.text[lang]}
               </h2>
               <div className="flex flex-col gap-3">

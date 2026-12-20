@@ -43,7 +43,7 @@ export default function Table({ columns, data, loading, emptyText }) {
 }
 
 export function Pagination({ page, pages, onPage }) {
-  if (pages <= 1) return null
+  if (!pages || pages <= 1) return null
   return (
     <div className="flex flex-wrap items-center justify-center gap-1 pt-6">
       {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
@@ -51,7 +51,7 @@ export function Pagination({ page, pages, onPage }) {
           key={p} aria-current={p === page ? 'page' : undefined}
           onClick={() => onPage(p)}
           className={clsx(
-            'w-10 h-10 rounded-lg text-sm font-medium transition-colors',
+            'w-10 h-10 rounded-xl text-sm font-semibold transition-colors',
             p === page ? 'action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'
           )}
         >

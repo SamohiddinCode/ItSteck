@@ -51,7 +51,7 @@ export default function Verify() {
           <ShieldCheck className="w-7 h-7 text-primary" />
         </div>
         <h1 className="section-title mb-3">{t('verify.title')}</h1>
-        <p className="text-muted text-lg">{t('verify.subtitle')}</p>
+        <p className="section-intro">{t('verify.subtitle')}</p>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}

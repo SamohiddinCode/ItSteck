@@ -127,12 +127,12 @@ export default function LeadsList() {
       key: 'actions', label: '', className: 'w-20',
       render: (row) => (
         <div className="flex items-center gap-1">
-          <button onClick={() => setModal(row)}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors">
+          <button aria-label="Edit lead" onClick={() => setModal(row)}
+            className="icon-control">
             <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            className="icon-control destructive" aria-label="Delete">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>

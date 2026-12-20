@@ -51,12 +51,12 @@ export default function Navbar() {
         <div className="flex items-center gap-0.5 sm:gap-2">
           <ThemeToggle />
           <LangSwitcher />
-          <a
-            href="/#/apply"
+          <Link
+            to="/apply"
             className="hidden min-[1160px]:inline-flex btn btn-primary btn-sm"
           >
             {t('nav.getStarted')}
-          </a>
+          </Link>
           <button onClick={() => setOpen(!open)} aria-label={open ? t("common.close") : t("admin.menu")} aria-controls="mobile-navigation" aria-expanded={open} className="icon-control min-[1160px]:hidden">
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -74,7 +74,7 @@ export default function Navbar() {
           >
             <div className="px-4 py-4 flex flex-col gap-1 max-h-[calc(100dvh-8rem)] overflow-y-auto">
               {links.map((l) => (
-                <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
+                <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined} onClick={() => setOpen(false)}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${pathname === l.to ? 'nav-current' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
                   {t(l.key)}
                 </Link>

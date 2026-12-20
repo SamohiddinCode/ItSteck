@@ -67,12 +67,12 @@ export default function CertificatesList() {
       key: 'code', label: 'Certificate No.',
       render: (row) => (
         <button onClick={() => copyCode(row.code)}
-          className="group inline-flex items-center gap-1.5 font-mono text-xs text-primary hover:text-primary-hover transition-colors"
+          className="group action-link font-mono"
           title="Copy code">
           {row.code}
           {copied === row.code
             ? <Check className="w-3 h-3 text-success" />
-            : <Copy className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />}
+            : <Copy className="w-4 h-4 opacity-75 group-hover:opacity-100 transition-opacity" />}
         </button>
       )
     },
@@ -90,16 +90,16 @@ export default function CertificatesList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <a href={certificateService.pdfUrl(row.code)} target="_blank" rel="noreferrer"
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-primary hover:bg-primary/10 transition-colors"
+            className="icon-control"
             title="Open PDF">
             <FileText className="w-4 h-4" />
           </a>
           <button onClick={() => setModal({ open: true, certificate: row })}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            className="icon-control" aria-label="Edit">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            className="icon-control destructive" aria-label="Delete">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>

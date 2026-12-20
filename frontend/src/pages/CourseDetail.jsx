@@ -24,14 +24,14 @@ export default function CourseDetail() {
   if (error || !course) return (
     <div className="text-center py-32">
       <p className="text-muted mb-4">{t('courseDetail.notFound')}</p>
-      <Link to="/courses" className="text-primary hover:text-primary-hover text-sm">{t('courseDetail.backLink')}</Link>
+      <Link to="/courses" className="action-link">{t('courseDetail.backLink')}</Link>
     </div>
   )
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <Link to="/courses" className="inline-flex items-center gap-2 text-muted hover:text-text text-sm mb-8 transition-colors">
+        <Link to="/courses" className="action-link mb-8">
           <ArrowLeft className="w-4 h-4" /> {t('courseDetail.back')}
         </Link>
 
@@ -45,7 +45,7 @@ export default function CourseDetail() {
         )}
 
         <h1 className="section-title mb-4">{course.title}</h1>
-        <p className="text-muted text-lg leading-relaxed mb-10">{course.description}</p>
+        <p className="section-intro !ml-0 mb-10">{course.description}</p>
 
         <Link to={`/apply?course=${course.id}`}
           className="btn btn-primary btn-lg">

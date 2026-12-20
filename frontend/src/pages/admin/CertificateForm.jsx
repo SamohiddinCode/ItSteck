@@ -113,12 +113,12 @@ export default function CertificateForm({ certificate, onSuccess, onCancel }) {
       )}
 
       <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between">
           <label className="label flex items-center gap-1.5">
             <GraduationCap className="w-3.5 h-3.5" /> Subjects &amp; grades
           </label>
           <button type="button" onClick={addRow}
-            className="text-primary hover:text-primary-hover text-xs font-medium flex items-center gap-1 transition-colors">
+            className="action-link">
             <Plus className="w-3.5 h-3.5" /> Add subject
           </button>
         </div>
@@ -134,14 +134,14 @@ export default function CertificateForm({ certificate, onSuccess, onCancel }) {
                 onKeyDown={(e) => handleRowKey(e, i)}
               />
               <input
-                className="input-field w-24 text-center"
+                className="input-field w-20 sm:w-24 text-center px-2"
                 placeholder="Grade"
                 value={row.grade}
                 onChange={(e) => setRow(i, { grade: e.target.value })}
                 onKeyDown={(e) => handleRowKey(e, i)}
               />
-              <button type="button" onClick={() => removeRow(i)}
-                className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors">
+              <button type="button" aria-label="Remove subject" onClick={() => removeRow(i)}
+                className="icon-control destructive">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>

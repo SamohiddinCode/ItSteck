@@ -1,3 +1,4 @@
+import { Pagination } from '@/components/ui/Table'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Search } from 'lucide-react'
@@ -30,7 +31,7 @@ export default function Courses() {
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-12">
         <h1 className="section-title mb-3">{t('courses.title')}</h1>
-        <p className="text-muted text-lg">{t('courses.subtitle')}</p>
+        <p className="section-intro !ml-0">{t('courses.subtitle')}</p>
       </motion.div>
 
       {/* Search */}
@@ -59,16 +60,7 @@ export default function Courses() {
       )}
 
       {/* Pagination */}
-      {meta.pages > 1 && (
-        <div className="flex flex-wrap justify-center gap-1 mt-12">
-          {Array.from({ length: meta.pages }, (_, i) => i + 1).map((p) => (
-            <button key={p} aria-current={p === page ? 'page' : undefined} onClick={() => setPage(p)}
-              className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${p === page ? 'bg-primary action-fill text-white' : 'text-muted hover:text-text hover:bg-surface-2'}`}>
-              {p}
-            </button>
-          ))}
-        </div>
-      )}
+      <Pagination page={page} pages={meta.pages ?? 0} onPage={setPage} />
     </div>
   )
 }

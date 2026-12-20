@@ -65,11 +65,11 @@ export default function CoursesList() {
       render: (row) => (
         <div className="flex items-center gap-1">
           <button onClick={() => setModal({ open: true, course: row })}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-text hover:bg-surface-2 transition-colors" aria-label="Edit">
+            className="icon-control" aria-label="Edit">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => handleDelete(row.id)} disabled={deleting === row.id}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-muted hover:text-danger hover:bg-danger/10 transition-colors" aria-label="Delete">
+            className="icon-control destructive" aria-label="Delete">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
