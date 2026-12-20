@@ -25,19 +25,17 @@ export default function PublicLayout() {
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <p className="text-muted text-sm">{t('footer.rights')}</p>
+            <p className="text-muted text-sm mt-1">{t('footer.company')}</p>
             <a href={`tel:${CONTACT_PHONE}`}
               className="inline-flex items-center gap-2 text-text text-sm font-medium mt-2 hover:text-primary transition-colors">
               <Phone className="w-3.5 h-3.5 text-primary" />
               {formatPhone(CONTACT_PHONE)}
             </a>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-5">
             <SocialLinks />
-            <Link to="/privacy" className="text-muted/60 text-xs hover:text-muted transition-colors">Конфиденциальность</Link>
-            <Link to="/terms" className="text-muted/60 text-xs hover:text-muted transition-colors">Условия</Link>
-            <Link to="/admin/login" className="text-muted/50 text-xs hover:text-muted transition-colors">
-              {t('footer.admin')}
-            </Link>
+            <Link to="/privacy" className="text-muted/60 text-xs hover:text-muted transition-colors">{t('footer.privacy')}</Link>
+            <Link to="/terms" className="text-muted/60 text-xs hover:text-muted transition-colors">{t('footer.terms')}</Link>
           </div>
         </div>
       </footer>

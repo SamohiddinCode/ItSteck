@@ -6,8 +6,8 @@ COPY . .
 
 # Vite reads these from the environment and inlines them into the bundle.
 ARG VITE_API_BASE_URL=/api
-ARG VITE_TELEGRAM_URL=https://t.me/itstek
-ARG VITE_INSTAGRAM_URL=https://instagram.com/itstek
+ARG VITE_TELEGRAM_URL=https://t.me/it_stek
+ARG VITE_INSTAGRAM_URL=https://www.instagram.com/it_stek
 ARG VITE_CONTACT_PHONE=+998920236090
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL \
     VITE_TELEGRAM_URL=$VITE_TELEGRAM_URL \

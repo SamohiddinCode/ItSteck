@@ -43,8 +43,8 @@ services:
       # Vite inlines these at build time, so they have to be build args.
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
-        VITE_TELEGRAM_URL: ${VITE_TELEGRAM_URL:-https://t.me/itstek}
-        VITE_INSTAGRAM_URL: ${VITE_INSTAGRAM_URL:-https://instagram.com/itstek}
+        VITE_TELEGRAM_URL: ${VITE_TELEGRAM_URL:-https://t.me/it_stek}
+        VITE_INSTAGRAM_URL: ${VITE_INSTAGRAM_URL:-https://www.instagram.com/it_stek}
         VITE_CONTACT_PHONE: ${VITE_CONTACT_PHONE:-+998920236090}
     depends_on:
       - backend

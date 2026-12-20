@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Zap, Shield, Globe, ChevronRight, BookOpen, Users, Award, User } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Zap, Globe, Users, Briefcase, Video, Clock, User } from 'lucide-react'
 import { courseService } from '@/services/courseService'
 import { teacherService } from '@/services/teacherService'
 import CourseCard from '@/features/courses/CourseCard'
@@ -16,20 +16,27 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.55, delay, ease: [0.25, 0.1, 0.25, 1] },
 })
 
-const features = [
-  { icon: Zap, key: 'fast' },
-  { icon: Shield, key: 'experts' },
-  { icon: Globe, key: 'anywhere' },
-]
+const icons = [Video, Zap, Briefcase, Users, Globe, Clock]
 
-const stats = [
-  { icon: BookOpen, value: '50+', key: 'courses' },
-  { icon: Users, value: '12K+', key: 'students' },
-  { icon: Award, value: '98%', key: 'satisfaction' },
-]
+function Heading({ copy: [label, title, description] }) {
+  return <div className="max-w-3xl mx-auto mb-10 text-center">
+    <p className="text-primary text-xs font-bold tracking-widest mb-3">{label}</p>
+    <h2 className="section-title mb-4">{title}</h2>
+    <p className="text-muted leading-relaxed">{description}</p>
+  </div>
+}
+
+function Checklist({ items }) {
+  return <ul className="space-y-3">
+    {items.map(item => <li key={item} className="flex gap-3 text-sm leading-relaxed">
+      <Check className="text-primary w-5 h-5 shrink-0" />{item}
+    </li>)}
+  </ul>
+}
 
 export default function Landing() {
   const t = useT()
+  const c = t('landing')
   const [courses, setCourses] = useState([])
   const [teachers, setTeachers] = useState([])
   const [activeTeacher, setActiveTeacher] = useState(null)
@@ -59,10 +66,8 @@ export default function Landing() {
             {t('landing.badge')}
           </motion.div>
 
-          <motion.h1 {...fadeUp(0.2)} className="font-display text-5xl md:text-7xl font-bold text-text leading-[1.05] tracking-tight mb-6">
-            {t('landing.titleBefore')}{' '}
-            <span className="text-gradient">{t('landing.titleAccent')}</span>{' '}
-            {t('landing.titleAfter')}
+          <motion.h1 {...fadeUp(0.2)} className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-text leading-[1.05] tracking-tight mb-6">
+            <span className="text-gradient">{c.title}</span>
           </motion.h1>
 
           <motion.p {...fadeUp(0.3)} className="text-muted text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto mb-10">
@@ -79,33 +84,77 @@ export default function Landing() {
           </motion.div>
 
           {/* Stats row */}
-          <motion.div {...fadeUp(0.5)} className="flex items-center justify-center gap-10 mt-16 pt-10 border-t border-border/50">
-            {stats.map(({ value, key }) => (
-              <div key={key} className="text-center">
-                <p className="font-display text-3xl font-bold text-text">{value}</p>
-                <p className="text-muted text-sm mt-0.5">{t(`landing.stats.${key}`)}</p>
+          <motion.div {...fadeUp(0.5)} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16 pt-10 border-t border-border/50">
+            {c.stats.map(([value, label]) => (
+              <div key={label} className="text-center">
+                <p className="font-display text-base sm:text-xl font-bold text-text break-words">{value}</p>
+                <p className="text-muted text-sm mt-0.5">{label}</p>
               </div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <motion.div {...fadeUp()} className="text-center mb-16">
-          <h2 className="section-title mb-4">{t('landing.features.heading')}</h2>
-          <p className="text-muted text-lg max-w-xl mx-auto">{t('landing.features.sub')}</p>
-        </motion.div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {features.map(({ icon: Icon, key }, i) => (
-            <motion.div key={key} {...fadeUp(i * 0.1)}
-              className="card p-8 hover:border-primary/30 hover:shadow-glow-sm transition-all duration-300 group">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                <Icon className="w-5 h-5 text-primary" />
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <Heading copy={c.journey} />
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {c.steps.map(([step, title, description], i) => (
+            <li key={step} className="card p-5">
+              <p className="text-xs text-primary tracking-widest font-bold">{step}</p>
+              <h3 className="font-display font-bold my-3">{title}</h3>
+              <p className="text-sm leading-relaxed text-muted">{description}</p>
+              {i === 0 && <Link className="inline-flex gap-2 items-center mt-4 text-primary font-semibold" to="/test">{c.test}<ArrowRight size={16}/></Link>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <Heading copy={c.why} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {c.features.map(([title, description], i) => {
+            const Icon = icons[i]
+            return <article key={title} className="card p-7">
+              <Icon className="text-primary mb-5" />
+              <h3 className="font-display font-bold text-lg mb-2">{title}</h3>
+              <p className="text-muted leading-relaxed">{description}</p>
+            </article>
+          })}
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <Heading copy={c.classes} />
+        <div className="grid lg:grid-cols-3 gap-8 items-center">
+          <Checklist items={c.points} />
+          <div className="lg:col-span-2 overflow-x-auto card">
+            <table className="w-full min-w-[580px] text-sm text-left" aria-label={c.classes[1]}>
+              <thead><tr>{c.comparison[0].map(label => <th scope="col" key={label} className="p-4 text-xs last:text-primary">{label}</th>)}</tr></thead>
+              <tbody>{c.comparison.slice(1).map(([label, other, academy]) => (
+                <tr key={label} className="border-t border-border">
+                  <th scope="row" className="p-4">{label}</th>
+                  <td className="p-4 text-muted">{other}</td>
+                  <td className="p-4 bg-primary/5">{academy}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <Heading copy={c.formats} />
+        <div className="grid lg:grid-cols-3 gap-6">
+          {c.plans.map((plan, i) => (
+            <article key={plan.title} className={`card p-7 flex flex-col gap-5 ${i === 1 ? 'glow-border border-primary' : ''}`}>
+              <div className="flex flex-wrap justify-between gap-2 text-sm text-primary font-semibold">
+                {plan.size}{i === 1 && <span>{c.popular}</span>}
               </div>
-              <h3 className="font-display text-lg font-semibold text-text mb-2">{t(`landing.features.${key}.title`)}</h3>
-              <p className="text-muted leading-relaxed">{t(`landing.features.${key}.desc`)}</p>
-            </motion.div>
+              <h3 className="text-2xl font-display font-bold">{plan.title}</h3>
+              <p className="text-muted">{plan.description}</p>
+              <Checklist items={plan.items} />
+              <Link to="/apply" className="btn bg-primary hover:bg-primary-hover text-white h-12 mt-auto">{c.apply}</Link>
+            </article>
           ))}
         </div>
       </section>
@@ -167,14 +216,11 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-6 py-24">
-        <motion.div {...fadeUp()} className="relative card p-12 md:p-16 text-center overflow-hidden glow-border">
+        <motion.div {...fadeUp()} className="relative card p-6 md:p-16 text-center overflow-hidden glow-border">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
-          <h2 className="section-title mb-4 relative">{t('landing.cta.heading')}</h2>
-          <p className="text-muted text-lg mb-8 max-w-lg mx-auto relative">
-            {t('landing.cta.sub')}
-          </p>
+          <div className="relative"><Heading copy={c.mission} /></div>
           <Link to="/apply" className="btn bg-primary hover:bg-primary-hover text-white h-12 px-10 text-base shadow-glow relative">
-            {t('landing.cta.button')} <ArrowRight className="w-4 h-4" />
+            {c.apply} <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
       </section>

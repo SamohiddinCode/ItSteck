@@ -40,36 +40,274 @@ export default {
 
   footer: {
     rights: '© 2026 ItStek. All rights reserved.',
-    admin: 'Admin',
+    company: 'PromElektronika LLC is registered in the Republic of Uzbekistan.',
+    privacy: 'Privacy',
+    terms: 'Terms',
   },
 
   promo: { label: 'Current discounts' },
 
+  academy: {
+    "tag": "ABOUT US",
+    "title": "About IT STEK",
+    "intro": "We created an academy where tech professions are taught exactly as they are practiced in the industry — live, hands-on, and supported until employment.",
+    "mission": "Our Mission",
+    "missionText": "Empower individuals in Uzbekistan and Central Asia with true technical careers, taking them from day one to their first job.",
+    "vision": "Our Vision",
+    "visionText": "Become the premier live distance-learning technology academy across Central Asia by 2030.",
+    "why": "WHY WE FOUNDED IT STEK",
+    "heading": "Bridging the Live Mentorship Gap",
+    "reason": "The market was saturated with passive pre-recorded tutorials, but lacked authentic live distance education with senior engineers who walk you through real obstacles in real time.",
+    "goal": "We envisioned a world where anyone from any city can master a premier tech profession without relocating — backed by live classes, practical assignments, and dedicated placement assistance.",
+    "quote": "Your age, location, or background do not define your potential. What matters is grit and determination. Providing the right engineering roadmap is our duty.",
+    "valuesTag": "CORE VALUES",
+    "valuesHeading": "Foundations of Our Educational Standards",
+    "path": "ACADEMY ROADMAP",
+    "roadmap": "Where We Are Headed",
+    "roadmapText": "From our inception to regional tech leadership — step by step.",
+    "start": "Start Your IT Journey with Us",
+    "prompt": "Take our career quiz, discover the right path for you, and take the first step toward your new career.",
+    "find": "Find Your Course",
+    "corporate": "Corporate Training",
+    "belief": "We Believe in Every Dedicated Student",
+    "phase": "Active Phase",
+    "values": [
+      [
+        "Live Interactive Format",
+        "Only live interactive sessions — mentors teach in real time."
+      ],
+      [
+        "Honest Aptitude Guidance",
+        "Our test matches your actual strengths, rather than upselling courses."
+      ],
+      [
+        "Day-One Practical Code",
+        "No theoretical filler — you write and deploy working software immediately."
+      ],
+      [
+        "Commitment to Placement",
+        "We support our graduates all the way to their first tech employment."
+      ]
+    ],
+    "timeline": [
+      [
+        "2026",
+        "Academy Launch",
+        "Inaugural student cohorts. Tracks: Web Development, Mobile Design, Cybersecurity, AI Engineering. Live classes in Russian, Uzbek, and English."
+      ],
+      [
+        "2027",
+        "First Graduate Placements",
+        "Target: Career placement through dedicated resume coaching and corporate connections. Launch of freelance incubator with real-world paid cases."
+      ],
+      [
+        "2028",
+        "Enterprise & Employer Network",
+        "Direct talent pipelines with top IT firms, banks, and scale-ups. Expansion of corporate training programs for enterprises."
+      ],
+      [
+        "2029",
+        "Academy Scaling",
+        "Broadening specialized advanced modules, labs, and continuous curriculum enhancements grounded in employer feedback."
+      ],
+      [
+        "2030",
+        "Regional Leadership",
+        "Solidifying our standing as the leading live distance tech academy in Central Asia and expanding international career pathways."
+      ]
+    ],
+    "community": [
+      [
+        "A Thriving Community",
+        "Students, instructors, and graduates support each other and grow together."
+      ],
+      [
+        "Industry-Aligned Learning",
+        "Our training programs are designed around real-world industry needs and employer expectations."
+      ],
+      [
+        "Verifiable Credentials",
+        "The authenticity of our certificates can be verified online through our website."
+      ]
+    ]
+  },
   landing: {
-    badge: 'Enrollments Open — 2026 Cohort',
-    titleBefore: 'Build Skills That',
-    titleAccent: 'Actually',
-    titleAfter: 'Matter',
-    subtitle: 'Industry-aligned courses crafted with top professionals. Learn at your pace, land your dream role.',
-    browse: 'Browse Courses',
-    apply: 'Apply Now',
-    stats: { courses: 'Courses', students: 'Students', satisfaction: 'Satisfaction' },
-    features: {
-      heading: 'Why ItStek?',
-      sub: 'Everything you need to go from zero to career-ready, fast.',
-      fast: {
-        title: 'Fast-Track Learning',
-        desc: 'Structured programs designed to get you job-ready in weeks, not years.',
+    "badge": "ENROLLMENT OPEN — NEW COHORT STARTING",
+    "title": "Launch a real tech career with months of intense practice, not years of passive theory",
+    "subtitle": "Live online classes with practicing tech experts. 90% real-world practice, portfolio projects, and dedicated career placement support.",
+    "browse": "Explore Courses",
+    "apply": "Apply Now",
+    "stats": [
+      [
+        "90%",
+        "hands-on practice"
+      ],
+      [
+        "100%",
+        "live online lessons"
+      ],
+      [
+        "RU / UZ / EN",
+        "multilingual instruction"
+      ],
+      [
+        "CAREER MENTORSHIP",
+        "until your first offer"
+      ]
+    ],
+    "journey": [
+      "STUDENT JOURNEY",
+      "From First Lesson to Your First Tech Salary",
+      "Five structured milestones guiding every student toward success."
+    ],
+    "steps": [
+      [
+        "STEP 1",
+        "Aptitude Test",
+        "We assess your strengths and match the optimal IT track"
+      ],
+      [
+        "STEP 2",
+        "Computer Literacy",
+        "We reinforce foundational digital skills if needed"
+      ],
+      [
+        "STEP 3",
+        "Core Program",
+        "Live interactive classes with 90% hands-on coding"
+      ],
+      [
+        "STEP 4",
+        "Freelance & Real Projects",
+        "Build real client deliverables and expand your portfolio"
+      ],
+      [
+        "STEP 5",
+        "Career Placement & Resume",
+        "Direct job interview prep and career center support"
+      ]
+    ],
+    "test": "Take Test",
+    "why": [
+      "WHY IT STEK",
+      "Engineered to Deliver Real Employment Results",
+      "Not just a certificate, but true job readiness in modern tech."
+    ],
+    "features": [
+      [
+        "Live Classes Only",
+        "No dry pre-recorded video lectures — instructors teach live with interactive Q&A."
+      ],
+      [
+        "90% Practical Work",
+        "Every session focuses on real code, debugging, and production-grade architectures."
+      ],
+      [
+        "Work on Real Client Cases",
+        "Deliver real projects that showcase actual competence on your GitHub and portfolio."
+      ],
+      [
+        "End-to-End Career Tracking",
+        "Resume review, mock technical interviews, and partner employer introductions."
+      ],
+      [
+        "Trilingual Instruction",
+        "Programs and study materials available in Russian and Uzbek."
+      ],
+      [
+        "Flexible Schedules",
+        "Choose morning, daytime, or evening batches to learn without disrupting work."
+      ]
+    ],
+    "classes": [
+      "HOW CLASSES ARE CONDUCTED",
+      "Live Interactive Sessions, Not Passive Recordings",
+      "Communicate with mentors in real time, ask questions, and debug issues directly in class. Available in Russian and Uzbek."
+    ],
+    "points": [
+      "Interactive live online sessions",
+      "Live code reviews and troubleshooting in class",
+      "Real-time feedback from practicing engineers",
+      "Instruction in Russian and Uzbek"
+    ],
+    "comparison": [
+      [
+        "CRITERIA",
+        "TYPICAL ONLINE COURSES",
+        "IT STEK ACADEMY"
+      ],
+      [
+        "Format",
+        "Pre-recorded generic videos",
+        "Exclusively live interactive lessons"
+      ],
+      [
+        "Instructor",
+        "Automated test grading",
+        "Active industry lead on live stream"
+      ],
+      [
+        "Schedule",
+        "Self-paced (no deadlines)",
+        "4 sessions per week, structured pace"
+      ],
+      [
+        "Accountability",
+        "Solo effort (90% drop out)",
+        "Mentor supervision and milestone checks"
+      ],
+      [
+        "Feedback",
+        "Chatbots or delayed forums",
+        "Instant live Q&A and private student chat"
+      ]
+    ],
+    "formats": [
+      "FORMATS & TUITION",
+      "Select Your Learning Format",
+      "One curriculum — three tailored formats. Tuition depends on group size."
+    ],
+    "plans": [
+      {
+        "size": "6–10 students",
+        "title": "Standard Group",
+        "description": "Learn together — accelerate progress through collaboration",
+        "items": [
+          "Live classes with senior instructor",
+          "Peer code reviews in class",
+          "Team capstone project work",
+          "Full access to private community & materials"
+        ]
       },
-      experts: {
-        title: 'Expert Instructors',
-        desc: 'Learn directly from industry veterans with real-world experience.',
+      {
+        "size": "2–3 students",
+        "title": "Mini-Group",
+        "description": "Fast track — closer mentor attention and rapid growth",
+        "items": [
+          "Maximum hands-on coding and lab time",
+          "Personalized learning pace",
+          "Rapid individualized feedback",
+          "Deep inspection of every assignment"
+        ]
       },
-      anywhere: {
-        title: 'Learn Anywhere',
-        desc: 'Fully online, self-paced courses accessible on any device, anytime.',
-      },
-    },
+      {
+        "size": "1 on 1",
+        "title": "1-on-1 Mentorship",
+        "description": "Custom program aligned with your specific career target",
+        "items": [
+          "Tailored syllabus based on your goals",
+          "Flexible scheduling at your convenience",
+          "100% focused attention of a lead engineer",
+          "Targeted prep for specific company interviews"
+        ]
+      }
+    ],
+    "popular": "Most Popular",
+    "mission": [
+      "OUR MISSION",
+      "Our benchmark is not just a certificate, but your first solid salary in IT",
+      "We guide each student from the very first lesson to their first job offer. A certificate is merely a stepping stone — real career employment is the genuine outcome."
+    ],
     teachers: {
       heading: 'Meet Your Instructors',
       sub: 'Practitioners who teach what they build every day.',
