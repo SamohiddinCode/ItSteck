@@ -50,6 +50,7 @@ export default {
   academy: {
     "tag": "ABOUT US",
     "title": "About IT STEK",
+    "titleAccent": "IT STEK",
     "intro": "We created an academy where tech professions are taught exactly as they are practiced in the industry — live, hands-on, and supported until employment.",
     "mission": "Our Mission",
     "missionText": "Empower individuals in Uzbekistan and Central Asia with true technical careers, taking them from day one to their first job.",

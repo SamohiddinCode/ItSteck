@@ -50,6 +50,7 @@ export default {
   academy: {
     "tag": "BIZ HAQIMIZDA",
     "title": "IT STEK haqida",
+    "titleAccent": "IT STEK",
     "intro": "Biz IT-kasblar haqiqiy ishda qanday bajarilsa, shunday o‘rgatiladigan akademiyani yaratdik — jonli, amaliyotda, ishga joylashish hamrohligi bilan.",
     "mission": "Bizning missiyamiz",
     "missionText": "O‘zbekistonda odamlarga haqiqiy IT kasbini egallashda birinchi darsdan birinchi ishgacha hamrohlik qilish.",
