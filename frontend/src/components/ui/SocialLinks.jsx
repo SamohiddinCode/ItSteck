@@ -1,8 +1,12 @@
 import { Instagram } from 'lucide-react'
 
-/** Overridable at build time so the handles can change without a code edit. */
-const TELEGRAM_URL = import.meta.env.VITE_TELEGRAM_URL || 'https://t.me/it_stek'
-const INSTAGRAM_URL = import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/it_stek'
+// Existing deployments can still supply the previous handles as build arguments.
+const telegram = import.meta.env.VITE_TELEGRAM_URL?.trim()
+const instagram = import.meta.env.VITE_INSTAGRAM_URL?.trim()
+const TELEGRAM_URL = !telegram || /^https?:\/\/t\.me\/itstek\/?$/i.test(telegram)
+  ? 'https://t.me/it_stek' : telegram
+const INSTAGRAM_URL = !instagram || /^https?:\/\/(www\.)?instagram\.com\/itstek\/?$/i.test(instagram)
+  ? 'https://www.instagram.com/it_stek' : instagram
 
 /* Telegram paper-plane glyph — lucide ships no brand mark for it.
    Path from Font Awesome Free (telegram-plane), CC BY 4.0. */
