@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthContext'
 import Logo from '@/components/ui/Logo'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 import LangSwitcher from '@/components/ui/LangSwitcher'
 import { getInitials } from '@/utils/formatters'
 import { useT } from '@/i18n'
@@ -35,8 +36,9 @@ export default function Sidebar() {
   return (
     <aside className="w-64 flex-shrink-0 flex flex-col bg-surface border-r border-border h-screen sticky top-0">
       {/* Logo */}
-      <div className="px-6 h-16 flex items-center justify-between border-b border-border">
+      <div className="px-4 h-16 flex items-center justify-between border-b border-border">
         <Logo className="h-8" />
+        <ThemeToggle />
         <LangSwitcher />
       </div>
 

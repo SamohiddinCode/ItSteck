@@ -9,6 +9,9 @@
       .cls-2 {
         fill: #5b06ff;
       }
+      @media (prefers-color-scheme: light) {
+        .cls-1 { fill: #181327; }
+      }
     </style>
   </defs>
   <g>

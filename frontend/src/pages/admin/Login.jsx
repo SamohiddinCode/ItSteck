@@ -6,6 +6,7 @@ import { useAuth } from '@/features/auth/AuthContext'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Logo from '@/components/ui/Logo'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 import LangSwitcher from '@/components/ui/LangSwitcher'
 import { useT } from '@/i18n'
 
@@ -43,7 +44,8 @@ export default function Login() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[100px]" />
       </div>
 
-      <div className="fixed top-4 right-4 z-10">
+      <div className="fixed top-4 right-4 z-10 flex items-center gap-2">
+        <ThemeToggle />
         <LangSwitcher />
       </div>
 

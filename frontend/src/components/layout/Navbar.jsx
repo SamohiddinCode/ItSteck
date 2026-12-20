@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Logo from '@/components/ui/Logo'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 import LangSwitcher from '@/components/ui/LangSwitcher'
 import SocialLinks from '@/components/ui/SocialLinks'
 import { useT } from '@/i18n'
@@ -28,11 +29,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center group">
-          <Logo className="h-9 transition-opacity group-hover:opacity-80" />
+          <Logo className="h-8 sm:h-9 transition-opacity group-hover:opacity-80" />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-0.5">
+        <nav className="hidden min-[1160px]:flex items-center gap-0.5">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -46,15 +47,16 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2">
+          <ThemeToggle />
           <LangSwitcher />
           <a
             href="/#/apply"
-            className="hidden lg:inline-flex btn bg-primary hover:bg-primary-hover text-white h-9 px-5 text-sm rounded-xl"
+            className="hidden min-[1160px]:inline-flex btn bg-primary hover:bg-primary-hover text-white h-9 px-5 text-sm rounded-xl"
           >
             {t('nav.getStarted')}
           </a>
-          <button onClick={() => setOpen(!open)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2">
+          <button onClick={() => setOpen(!open)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} className="min-[1160px]:hidden w-9 h-9 flex items-center justify-center rounded-lg text-muted hover:text-text hover:bg-surface-2">
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -67,7 +69,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-border bg-bg/95 overflow-hidden"
+            className="min-[1160px]:hidden border-t border-border bg-bg/95 overflow-hidden"
           >
             <div className="px-4 py-4 flex flex-col gap-1">
               {links.map((l) => (
