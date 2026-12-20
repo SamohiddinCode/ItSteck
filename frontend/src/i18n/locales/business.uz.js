@@ -268,5 +268,16 @@ export default {
     ]
   ],
   "cta": "Jamoangizning unumdorligi va IT-ko‘nikmalarini oshirishga tayyormisiz?",
-  "ctaSub": "Biznesingiz vazifalarini muhokama qilamiz, formatni tanlaymiz va 1 ish kunida taʼlim dasturini tuzib beramiz."
+  "ctaSub": "Biznesingiz vazifalarini muhokama qilamiz, formatni tanlaymiz va 1 ish kunida taʼlim dasturini tuzib beramiz.",
+  "intro": "Yuridik shaxslar uchun korporativ IT-taʼlim",
+  "capacityHint": "Taxminiy hisobda har bir guruhda {max} nafargacha xodim nazarda tutilgan.",
+  "teamUnit": "kishi",
+  "minimum": "min.",
+  "discountBadge": "−{discount} chegirma",
+  "employeesUnit": "kishi",
+  "oneGroup": "1 ta yopiq guruh",
+  "manyGroups": "{count} ta yopiq guruh",
+  "contactPhone": "+998901234567",
+  "telegram": "Telegram: @itstek_business",
+  "linkedin": "LinkedIn: IT STEK Corporate"
 }

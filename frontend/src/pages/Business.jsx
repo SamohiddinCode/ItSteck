@@ -17,6 +17,10 @@ import uz from '@/i18n/locales/business.uz'
 import { CONTACT_PHONE } from '@/config'
 import { formatPhone } from '@/utils/phone'
 
+const teamPresets = [5, 8, 12, 20, 35, 50]
+// Provisional estimate based on the first team-size band (5–10).
+const estimatedGroupCapacity = 10
+
 const audienceIcons = [Code2, Building2, Headphones]
 const benefitIcons = [Users, BarChart3, Clock3, Sparkles, Zap, FileCheck2]
 const copy = {
@@ -89,6 +93,7 @@ function SectionHead({ tag, title, sub }) {
 export default function Business() {
   const { lang } = useI18n()
   const c = copy[lang] ?? copy.ru
+  const contactPhone = c.contactPhone ?? CONTACT_PHONE
   const [people, setPeople] = useState(8)
   const [direction, setDirection] = useState(0)
   const [schedule, setSchedule] = useState(0)
@@ -100,11 +105,16 @@ export default function Business() {
   const discount = people >= 30 ? '25%' : people >= 15 ? '20%' : people >= 8 ? '15%' : '10%'
   const hours = [32, 64, 16, null][direction]
   const wishes = c.wishes ?? c.directions
+  const groupCount = Math.ceil(people / estimatedGroupCapacity)
+  const groupText = groupCount === 1 ? c.oneGroup : c.manyGroups?.replace('{count}', groupCount)
+  const sizeText = groupText
+    ? `${people} ${c.employeesUnit} (${groupText})`
+    : `${people} ${c.unit}`
   const rows = [
-    [c.group ?? c.employees, `${people} ${c.unit}`],
+    [c.group ?? c.employees, sizeText],
     [c.hours, hours ? `${hours} ${c.hour}` : c.durations[direction]],
     [c.duration, c.durations[direction]],
-    [c.discount, discount],
+    [c.discount, c.discountBadge ? `−${discount}` : discount],
     [c.schedule, c.schedules[schedule]],
   ]
   const audiences = c.audiences.map((item, i) => ({ ...item, icon: audienceIcons[i] }))
@@ -133,6 +143,7 @@ export default function Business() {
       <div className="absolute inset-0 pointer-events-none">
       <div className="absolute w-[700px] h-[430px] bg-primary/10 blur-[130px] rounded-full left-1/2 top-1/3 -translate-x-1/2" /></div>
       <div className="relative max-w-5xl mx-auto text-center">
+        {c.intro && <p className="text-muted text-sm mb-4">{c.intro}</p>}
         <motion.div {...fadeUp()} className="hero-badge mb-7"><BriefcaseBusiness className="w-4 h-4" />{c.badge}</motion.div>
         <motion.h1 {...fadeUp(.1)} className="hero-title">{c.title}</motion.h1>
         <motion.p {...fadeUp(.2)} className="text-muted text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-9">{c.sub}</motion.p>
@@ -179,14 +190,43 @@ export default function Business() {
       <div className="grid lg:grid-cols-2 gap-6">
       <motion.div {...fadeUp()} className="card p-7 space-y-7">
       <div>
-      <label className="label">{c.employees}: <span className="text-text">{people} {c.unit}</span></label><input aria-label={c.employees} type="range" min="5" max="60" value={people} onChange={e=>setPeople(+e.target.value)} className="w-full accent-primary"/>
-      <div className="flex justify-between text-xs text-muted mt-2"><span>5</span><span>15</span><span>30</span><span>60+</span></div></div>
+        <label htmlFor="team-size" className="label">
+          {c.employees}: <span className="text-text">{people} {c.unit}</span>
+        </label>
+        <input id="team-size" type="range" min="5" max="60" value={people}
+          aria-valuetext={`${people} ${c.unit}`}
+          onChange={e => setPeople(Number(e.target.value))} className="w-full accent-primary" />
+        <div className="flex flex-wrap justify-between gap-1 text-xs text-muted mt-2">
+          {[5, 15, 30, '60+'].map(n => (
+            <span key={n}>{n}{c.teamUnit && ` ${c.unit}`}{n === 5 && c.minimum && ` (${c.minimum})`}</span>
+          ))}
+        </div>
+        {c.teamUnit && (
+          <div role="group" aria-label={c.employees} className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
+            {teamPresets.map(n => (
+              <button type="button" key={n} aria-pressed={people === n}
+                onClick={() => setPeople(n)}
+                className={`btn min-h-10 px-2 text-sm ${people === n ? 'bg-primary text-white' : 'bg-surface-2 hover:bg-border'}`}>
+                {n} {c.unit}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       <Select label={c.direction} value={direction} onChange={e=>setDirection(+e.target.value)}>{c.directions.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select>{c.hints && <p className="text-sm text-muted">{c.hints[direction]}</p>}<Select label={c.schedule} value={schedule} onChange={e=>setSchedule(+e.target.value)}>{c.schedules.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></motion.div>
       <motion.div {...fadeUp(.1)} className="card p-7 glow-border">
       <p className="text-xs uppercase tracking-widest text-muted mb-5">{c.estimate}</p>
-      <h3 className="font-display text-xl font-bold mb-6">{c.directions[direction]}</h3>
-      <div className="space-y-4">{rows.map(([l,v])=>
-      <div key={l} className="flex justify-between gap-4 border-b border-border/50 pb-3 text-sm"><span className="text-muted">{l}</span><strong>{v}</strong></div>)}</div>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h3 className="font-display text-xl font-bold">{c.directions[direction]}</h3>
+        {c.discountBadge && (
+          <span className="badge text-emerald-300 bg-emerald-400/10 border border-emerald-400/20">
+            {c.discountBadge.replace('{discount}', discount)}
+          </span>
+        )}
+      </div>
+      <div className="space-y-4" aria-live="polite">{rows.map(([l,v])=>
+      <div key={l} className="flex justify-between gap-4 border-b border-border/50 pb-3 text-sm"><span className="text-muted">{l}</span><strong className="text-right">{v}</strong></div>)}</div>
+      {c.capacityHint && <p className="text-muted text-xs mt-3">{c.capacityHint.replace('{max}', estimatedGroupCapacity)}</p>}
       <p className="flex gap-2 text-sm text-emerald-400 mt-5"><Check className="w-4 h-4"/>{c.report}</p>
     {c.nda && <p className="text-sm mt-3">{c.nda}</p>}
     <button onClick={() => request(direction, people <= 10 ? '5–10' : people <= 25 ? '11–25' : people <= 50 ? '26–50' : '50+')} className="btn bg-primary hover:bg-primary-hover text-white min-h-11 py-3 whitespace-normal w-full mt-7">{c.requestCalc}</button>{c.response && <p className="mt-4 text-sm text-muted">{c.response}</p>}</motion.div></div></div></section>
@@ -206,18 +246,28 @@ export default function Business() {
       <p className="text-muted text-lg leading-relaxed">{c.formSub}</p>
       <div className="mt-8 space-y-3 text-sm text-muted">
       <p className="flex gap-3"><MessageSquareText className="w-5 h-5 text-primary"/>{c.direct}</p>
-    <a className="block text-primary" href={`tel:${CONTACT_PHONE}`}>{formatPhone(CONTACT_PHONE)}</a>
+    <a className="block text-primary" href={`tel:${contactPhone}`}>{formatPhone(contactPhone)}</a>
+    {c.telegram && (
+      <a className="block text-primary hover:underline" href="https://t.me/itstek_business" target="_blank" rel="noopener noreferrer">
+        {c.telegram}
+      </a>
+    )}
+    {c.linkedin && (
+      <a className="block text-primary hover:underline" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">
+        {c.linkedin}
+      </a>
+    )}
     <p className="flex gap-3"><ShieldCheck className="w-5 h-5 shrink-0 text-primary"/>{c.confidential}</p></div></motion.div>
       <motion.div {...fadeUp(.1)} className="card p-7 md:p-8 grid sm:grid-cols-2 gap-5">
       <Input label={c.company} placeholder={c.companyPh} value={form.company} onChange={e=>setForm({...form,company:e.target.value})}/>
       <Input label={c.contact} placeholder={c.contactPh} value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})}/>
-      <Select label={c.team} value={form.team} onChange={e=>setForm({...form,team:e.target.value})}>{['5–10','11–25','26–50','50+'].map(x=><option key={x}>{x}</option>)}</Select>
+      <Select label={c.team} value={form.team} onChange={e=>setForm({...form,team:e.target.value})}>{['5–10','11–25','26–50','50+'].map(x=><option key={x} value={x}>{x}{c.teamUnit && ` ${c.teamUnit}`}</option>)}</Select>
       <PhoneInput label={c.phone} value={form.phone} onChange={phone=>setForm({...form,phone})}/>
       <div className="sm:col-span-2">
       <Select label={c.wish} value={form.wish} onChange={e=>setForm({...form,wish:+e.target.value})}>{wishes.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></div>
       <Input label={c.alternate} value={form.alternate} onChange={e=>setForm({...form,alternate:e.target.value})}/>
     <Input label={c.notes} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/>
-    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full whitespace-normal h-auto min-h-12 py-3">{c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
+    <label className="sm:col-span-2 flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full whitespace-normal h-auto min-h-12 py-3">{loading && c.sending ? c.sending : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
 
     <section className="max-w-4xl mx-auto px-6 py-24">
       <SectionHead tag={c.faqTag} title={c.faqTitle}/>

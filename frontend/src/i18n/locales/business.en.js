@@ -268,5 +268,15 @@ export default {
     ]
   ],
   "cta": "Ready to elevate your team’s productivity and tech expertise?",
-  "ctaSub": "We assess your business requirements, select the optimal format, and assemble a customized syllabus within 1 business day."
+  "ctaSub": "We assess your business requirements, select the optimal format, and assemble a customized syllabus within 1 business day.",
+  "capacityHint": "Estimate based on up to {max} employees per group.",
+  "teamUnit": "pers.",
+  "minimum": "min.",
+  "discountBadge": "{discount} Discount",
+  "employeesUnit": "employees",
+  "oneGroup": "1 private group",
+  "manyGroups": "{count} private groups",
+  "contactPhone": "+998901234567",
+  "telegram": "Telegram: @itstek_business",
+  "linkedin": "LinkedIn: IT STEK Corporate"
 }
