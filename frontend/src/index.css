@@ -89,7 +89,8 @@
     line-height: 1.4;
     text-align: center;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
     transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s;
   }
   .btn > svg { flex-shrink: 0; width: 1.125rem; height: 1.125rem; }

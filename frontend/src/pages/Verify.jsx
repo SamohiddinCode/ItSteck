@@ -57,7 +57,7 @@ export default function Verify() {
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }} className="card p-6 md:p-8">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <Input
               label={t('verify.codeLabel')}
               placeholder={t('verify.codePlaceholder')}
@@ -68,8 +68,8 @@ export default function Verify() {
               autoFocus
             />
           </div>
-          <Button onClick={() => lookup()} loading={loading} size="lg" className="sm:w-40">
-            <Search className="w-4 h-4" /> {t('verify.button')}
+          <Button onClick={() => lookup()} loading={loading} size="lg" className="w-full sm:w-auto sm:min-w-44 shrink-0 whitespace-nowrap">
+            {!loading && <Search aria-hidden="true" />} {t('verify.button')}
           </Button>
         </div>
 

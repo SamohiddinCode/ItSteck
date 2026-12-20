@@ -176,12 +176,12 @@ export default function Business() {
 
     <section id="b2b-programs" className="section-wrap scroll-mt-24">
       <SectionHead tag={c.programTag} title={c.programTitle}/>
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">{c.programList.map(([title,meta,items,team],i)=>
+      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">{c.programList.map(([title,meta,items,team],i)=>
       <motion.article key={title} {...fadeUp(i*.07)} className="card p-6 flex flex-col">
       <div className="icon-tile w-10 h-10 mb-5 [&>svg]:size-5">{i===0?<Bot/>:i===1?<Laptop2/>:i===2?<ShieldCheck/>:<Sparkles/>}</div>{team && <p className="text-sm text-muted mb-3">{team}</p>}<h3 className="card-title">{title}</h3>
       <p className="text-primary text-xs font-semibold mt-3 mb-5">{meta}</p>
       <ul className="space-y-2.5 flex-1">{items.map(x=><li key={x} className="flex gap-2 text-muted text-sm"><Check className="w-4 h-4 text-primary shrink-0"/>{x}</li>)}</ul>
-      <button onClick={() => request(i)} className="btn btn-primary mt-6">{c.proposal ?? c.discuss}</button></motion.article>)}</div></section>
+      <button onClick={() => request(i)} className="btn btn-primary px-3 mt-6">{c.proposal ?? c.discuss}</button></motion.article>)}</div></section>
 
     <section id="b2b-calculator" className="scroll-mt-24 border-y border-border/40 bg-surface/30">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
