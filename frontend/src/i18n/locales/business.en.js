@@ -276,7 +276,6 @@ export default {
   "employeesUnit": "employees",
   "oneGroup": "1 private group",
   "manyGroups": "{count} private groups",
-  "contactPhone": "+998901234567",
   "telegram": "Telegram: @itstek_business",
   "linkedin": "LinkedIn: IT STEK Corporate"
 }

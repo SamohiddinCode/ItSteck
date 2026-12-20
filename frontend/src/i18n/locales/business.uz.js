@@ -277,7 +277,6 @@ export default {
   "employeesUnit": "kishi",
   "oneGroup": "1 ta yopiq guruh",
   "manyGroups": "{count} ta yopiq guruh",
-  "contactPhone": "+998901234567",
   "telegram": "Telegram: @itstek_business",
   "linkedin": "LinkedIn: IT STEK Corporate"
 }

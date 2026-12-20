@@ -14,7 +14,6 @@ import { useI18n } from '@/i18n'
 
 import en from '@/i18n/locales/business.en'
 import uz from '@/i18n/locales/business.uz'
-import { CONTACT_PHONE } from '@/config'
 import { formatPhone } from '@/utils/phone'
 
 const teamPresets = [5, 8, 12, 20, 35, 50]
@@ -93,7 +92,7 @@ function SectionHead({ tag, title, sub }) {
 export default function Business() {
   const { lang } = useI18n()
   const c = copy[lang] ?? copy.ru
-  const contactPhone = c.contactPhone ?? CONTACT_PHONE
+  const contactPhone = '+998901234567'
   const [people, setPeople] = useState(8)
   const [direction, setDirection] = useState(0)
   const [schedule, setSchedule] = useState(0)
@@ -246,7 +245,7 @@ export default function Business() {
       <p className="text-muted text-lg leading-relaxed">{c.formSub}</p>
       <div className="mt-8 space-y-3 text-sm text-muted">
       <p className="flex gap-3"><MessageSquareText className="w-5 h-5 text-primary"/>{c.direct}</p>
-    <a className="block text-primary" href={`tel:${contactPhone}`}>{formatPhone(contactPhone)}</a>
+    <a className="action-link text-primary" href={`tel:${contactPhone}`}>{formatPhone(contactPhone)}</a>
     {c.telegram && (
       <a className="block text-primary hover:underline" href="https://t.me/itstek_business" target="_blank" rel="noopener noreferrer">
         {c.telegram}
