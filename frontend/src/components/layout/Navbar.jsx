@@ -20,7 +20,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
+  const pathname = useLocation().pathname.replace(/\/+$/, '') || '/'
   const t = useT()
 
   return (

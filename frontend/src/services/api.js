@@ -22,8 +22,8 @@ api.interceptors.response.use(
   (err) => {
     if (err.response?.status === 401) {
       localStorage.removeItem('access_token')
-      if (!window.location.hash.startsWith('#/admin/login')) {
-        window.location.replace('/#/admin/login')
+      if (!window.location.pathname.match(/\/admin\/login\/?$/)) {
+        window.location.replace((window.location.pathname.match(/^\/(en|uz)\//)?.[0] || '/') + 'admin/login/')
       }
     }
     return Promise.reject(err)

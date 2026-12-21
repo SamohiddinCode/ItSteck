@@ -1,24 +1,37 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, BookOpen } from 'lucide-react'
 import { courseService } from '@/services/courseService'
 import Spinner from '@/components/ui/Spinner'
-import { useT } from '@/i18n'
+import { updateHead } from '@/seo'
+import { useI18n } from '@/i18n'
 
 export default function CourseDetail() {
-  const t = useT()
-  const { id } = useParams()
+  const { t, lang } = useI18n()
+  const [params] = useSearchParams()
+  const id = params.get('id')
+  const valid = /^[a-zA-Z0-9_-]+$/.test(id || '')
   const [course, setCourse] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
+    setCourse(null)
+    setError(false)
+    if (!valid) { setError(true); setLoading(false); return }
+    let active = true
+    setLoading(true)
     courseService.get(id)
-      .then(setCourse)
-      .catch(() => setError(true))
-      .finally(() => setLoading(false))
-  }, [id])
+      .then(data => { if (active) setCourse(data) })
+      .catch(() => { if (active) setError(true) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [id, valid])
+  useEffect(() => {
+    if (error) updateHead('/not-found', lang)
+    else if (course) updateHead('/course', lang, course)
+  }, [course, error, lang])
 
   if (loading) return <div className="flex justify-center py-32"><Spinner size="lg" /></div>
   if (error || !course) return (

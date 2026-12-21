@@ -11,7 +11,7 @@ const labels = {
 
 export default function ThemeToggle() {
   const { lang } = useI18n()
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
+  const [theme, setTheme] = useState(() => typeof document === 'undefined' ? 'dark' : document.documentElement.dataset.theme)
   const light = theme === 'light'
   const Icon = light ? Moon : Sun
 

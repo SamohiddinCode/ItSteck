@@ -1,8 +1,9 @@
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { lazy, Suspense } from 'react'
+import { BrowserRouter, useLocation, Routes, Route, Navigate } from 'react-router-dom'
+import { lazy, Suspense, useLayoutEffect } from 'react'
 import { AuthProvider, useAuth, homeForRole } from '@/features/auth/AuthContext'
 import ProtectedRoute from '@/features/auth/ProtectedRoute'
-import { I18nProvider } from '@/i18n'
+import { clean, prefix, updateHead } from './seo'
+import { I18nProvider, useI18n } from '@/i18n'
 
 // Layouts
 import PublicLayout from '@/components/layout/PublicLayout'
@@ -35,17 +36,27 @@ function AdminHome() {
   return isAdmin ? <Dashboard /> : <Navigate to={homeForRole(role)} replace />
 }
 
+function Metadata() {
+  const { pathname } = useLocation()
+  const { lang } = useI18n()
+  useLayoutEffect(() => { updateHead(clean(pathname), lang) }, [pathname,lang])
+  return null
+}
 export default function App() {
+  return <I18nProvider><Site /></I18nProvider>
+}
+function Site() {
+  const { lang } = useI18n()
   return (
-    <I18nProvider>
-      <HashRouter>
+      <BrowserRouter basename={prefix(lang) || '/'}>
+        <Metadata />
         <AuthProvider>
           <Suspense fallback={<PageLoader />}><Routes>
             {/* Public */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Landing />} />
               <Route path="/courses" element={<Courses />} />
-              <Route path="/courses/:id" element={<CourseDetail />} />
+              <Route path="/course" element={<CourseDetail />} />
               <Route path="/apply" element={<Apply />} />
               <Route path="/test" element={<CareerTest />} />
               <Route path="/verify" element={<Verify />} />
@@ -87,7 +98,6 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes></Suspense>
         </AuthProvider>
-      </HashRouter>
-    </I18nProvider>
+      </BrowserRouter>
   )
 }

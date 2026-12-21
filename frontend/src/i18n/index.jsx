@@ -1,4 +1,5 @@
-import { createContext, useContext, useCallback, useMemo, useState } from 'react'
+import { pathLang, prefix } from '@/seo'
+import { useEffect, createContext, useContext, useCallback, useMemo, useState } from 'react'
 import ru from './locales/ru'
 import en from './locales/en'
 import uz from './locales/uz'
@@ -12,35 +13,34 @@ export const LANGUAGES = [
 
 const dictionaries = { ru, en, uz }
 const DEFAULT_LANG = 'ru'
-const STORAGE_KEY = 'itstek_lang'
 
 const I18nContext = createContext(null)
-
-const readStoredLang = () => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    return dictionaries[saved] ? saved : DEFAULT_LANG
-  } catch {
-    return DEFAULT_LANG
-  }
-}
 
 const lookup = (dict, key) =>
   key.split('.').reduce((acc, part) => (acc == null ? acc : acc[part]), dict)
 
-export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(readStoredLang)
+export function I18nProvider({ children, initialLang }) {
+  const [lang, setLangState] = useState(() => initialLang || pathLang(location.pathname))
+  useEffect(() => {
+    const sync = () => setLangState(pathLang(location.pathname))
+    window.addEventListener('popstate',sync)
+    return () => window.removeEventListener('popstate',sync)
+  }, [])
 
   const setLang = useCallback((next) => {
     if (!dictionaries[next]) return
-    try { localStorage.setItem(STORAGE_KEY, next) } catch { /* private mode — keep the in-memory choice */ }
+    const rest = location.pathname.slice(prefix(pathLang(location.pathname)).length) || '/'
+    const nextUrl = new URL(location.href)
+    nextUrl.pathname = prefix(next) + rest
+    history.replaceState(history.state, '', nextUrl.href)
     setLangState(next)
+    window.dispatchEvent(new PopStateEvent('popstate',{state:history.state}))
   }, [])
 
   // Dates come from a plain module, so keep its locale in sync during render —
   // an effect would leave the first frame after a switch formatted in the old one.
   setDateLocale(lang)
-  document.documentElement.lang = lang
+  if (typeof document !== 'undefined') document.documentElement.lang = lang
 
   const t = useCallback((key, vars) => {
     // Fall back to Russian, then the key itself: a missing string stays visible but harmless.

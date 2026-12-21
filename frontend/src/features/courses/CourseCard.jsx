@@ -7,7 +7,7 @@ export default function CourseCard({ course }) {
   const t = useT()
 
   return (
-    <Link to={`/courses/${course.id}`} className="group card p-6 h-full flex flex-col gap-4 hover:border-primary/30 hover:shadow-glow-sm transition-all duration-300">
+    <Link to={`/course/?id=${encodeURIComponent(course.id)}`} className="group card p-6 h-full flex flex-col gap-4 hover:border-primary/30 hover:shadow-glow-sm transition-all duration-300">
       {/* Image */}
       <div className="w-full h-44 rounded-xl overflow-hidden bg-surface-2 border border-border flex items-center justify-center">
         {course.image_url ? (
