@@ -3,7 +3,7 @@ import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Phone } from 'lucide-react'
 import { courseService } from '@/services/courseService'
-import { leadService } from '@/services/leadService'
+import { submitLead, deliveryCopy } from '@/services/submitLead'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { Select } from '@/components/ui/Input'
@@ -11,10 +11,10 @@ import PhoneInput from '@/components/ui/PhoneInput'
 import { isValidSubscriber, toE164, formatPhone } from '@/utils/phone'
 import { isValidHandle, normalizeHandle } from '@/utils/telegram'
 import { CONTACT_PHONE } from '@/config'
-import { useT } from '@/i18n'
+import { useI18n } from '@/i18n'
 
 export default function Apply() {
-  const t = useT()
+  const { t, lang } = useI18n()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [courses, setCourses] = useState([])
@@ -48,22 +48,24 @@ export default function Apply() {
   }
 
   const handleSubmit = async () => {
+    if (!consent || loading) return
     const e = validate()
     if (Object.keys(e).length) return setErrors(e)
+    setErrors({})
     setLoading(true)
     try {
-      const payload = { name: form.name.trim(), phone: toE164(form.phone) }
-      if (form.telegram_username.trim()) {
-        payload.telegram_username = normalizeHandle(form.telegram_username)
-      }
-      if (form.course_id) payload.course_id = form.course_id
-      await leadService.create(payload)
+      const handle = normalizeHandle(form.telegram_username)
+      await submitLead({
+        source: 'apply', consent, name: form.name.trim(), phone: toE164(form.phone),
+        course: courses.find(item => String(item.id) === form.course_id)?.title,
+        telegram: handle ? '@' + handle : undefined,
+      })
       // Straight into the orientation test — the confirmation is shown there.
       navigate('/test?applied=1')
     } catch (err) {
-      setErrors(err?.response?.status === 422
+      setErrors(err.status === 422
         ? { submit: 'apply.checkFields' }
-        : { submit: 'apply.failed' })
+        : { submit: err.status === 429 ? 'limit' : 'fail' })
     } finally {
       setLoading(false)
     }
@@ -111,13 +113,13 @@ export default function Apply() {
               ))}
             </Select>
           )}
-          {errors.submit && <p className="text-sm text-danger">{t(errors.submit)}</p>}
+          {errors.submit && <p role="alert" className="text-sm text-danger">{deliveryCopy[lang][errors.submit] || t(errors.submit)} {errors.submit === 'fail' && <a className="underline" href="https://t.me/it_stek">Telegram</a>}</p>}
           <label className="consent-row">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-violet-600" />
             <span>{t('apply.consentStart')} <Link to="/privacy" className="text-primary underline underline-offset-2">{t('apply.policy')}</Link>{t('apply.consentEnd')}</span>
           </label>
           <Button onClick={handleSubmit} disabled={!consent} loading={loading} size="lg" className="mt-2 w-full">
-            {t('apply.submit')}
+            {loading ? deliveryCopy[lang].wait : t('apply.submit')}
           </Button>
         </div>
 

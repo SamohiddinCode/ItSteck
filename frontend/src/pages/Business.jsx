@@ -8,7 +8,7 @@ import {
 import Button from '@/components/ui/Button'
 import Input, { Select } from '@/components/ui/Input'
 import PhoneInput from '@/components/ui/PhoneInput'
-import { leadService } from '@/services/leadService'
+import { submitLead, deliveryCopy } from '@/services/submitLead'
 import { isValidSubscriber, toE164 } from '@/utils/phone'
 import { useI18n } from '@/i18n'
 
@@ -124,17 +124,19 @@ export default function Business() {
     scrollTo('b2b-form')
   }
   const submit = async () => {
+    if (!consent || loading) return
     if (!form.company.trim() || !form.contact.trim() || !isValidSubscriber(form.phone)) return setStatus('error')
-    const name = [
-      `${form.contact.trim()} — B2B: ${form.company.trim()}`, form.team,
-      wishes[form.wish], form.alternate.trim(), form.notes.trim(),
-    ].filter(Boolean).join(' · ')
-    if (name.length > 255) return setStatus('long')
+    if (form.company.length > 255 || form.contact.length > 255 || form.notes.length > 500 || form.alternate.length > 500) return setStatus('long')
     setLoading(true); setStatus('')
     try {
-      await leadService.create({ name, phone: toE164(form.phone) })
+      await submitLead({
+        source: 'business', consent, name: form.contact.trim(), phone: toE164(form.phone),
+        company: form.company.trim(), team: form.team, direction: wishes[form.wish],
+        contact: form.alternate.trim(), notes: form.notes.trim(),
+      })
+      setConsent(false)
       setStatus('success')
-    } catch { setStatus('failed') } finally { setLoading(false) }
+    } catch (err) { setStatus(err.status === 429 ? 'limit' : 'fail') } finally { setLoading(false) }
   }
 
   return <div className="overflow-hidden">
@@ -266,7 +268,7 @@ export default function Business() {
       <Select label={c.wish} value={form.wish} onChange={e=>setForm({...form,wish:+e.target.value})}>{wishes.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></div>
       <Input label={c.alternate} value={form.alternate} onChange={e=>setForm({...form,alternate:e.target.value})}/>
     <Input label={c.notes} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/>
-    <label className="sm:col-span-2 consent-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:c.failed}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full">{loading && c.sending ? c.sending : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
+    <label className="sm:col-span-2 consent-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p role="status" className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:deliveryCopy[lang][status]} {status==='fail' && <a className="underline" href="https://t.me/it_stek">Telegram</a>}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full">{loading ? deliveryCopy[lang].wait : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
 
     <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <SectionHead tag={c.faqTag} title={c.faqTitle}/>
