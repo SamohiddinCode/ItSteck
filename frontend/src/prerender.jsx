@@ -14,7 +14,7 @@ import { pages, languages, metadata, prefix, urlFor } from './seo'
 
 const template = readFileSync('dist/index.html','utf8')
 const components = { '/': Landing, '/courses': Courses, '/about': About, '/business': Business, '/apply': Apply, '/test': CareerTest, '/verify': Verify }
-const shells = ['/course','/terms','/privacy','/admin','/admin/login','/admin/courses','/admin/teachers','/admin/certificates','/admin/leads','/admin/promotions','/admin/users']
+const shells = ['/course','/terms','/privacy','/admin','/admin/login','/admin/courses','/admin/teachers','/admin/certificates','/admin/leads','/admin/promotions','/admin/users','/admin/site']
 const urls = []
 for (const lang of languages) {
   for (const path of [...Object.keys(pages), ...shells]) {

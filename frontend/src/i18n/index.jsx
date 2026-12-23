@@ -11,7 +11,21 @@ export const LANGUAGES = [
   { code: 'uz', label: "O'zbekcha", short: 'UZ' },
 ]
 
-const dictionaries = { ru, en, uz }
+import { business } from './business'
+import { defaults } from '@/config'
+import api from '@/services/api'
+
+export const dictionaries = { ru: {...ru,business:business.ru}, en: {...en,business:business.en}, uz: {...uz,business:business.uz} }
+export const useContacts = () => useI18n().contacts
+
+// Walk only known strings. A saved path can never create a key, URL or element.
+function localize(obj, path, values) {
+  if (typeof obj === 'string') return values[path] ?? obj
+  if (Array.isArray(obj)) return obj.map((item,i) => localize(item,path+'.'+i,values))
+  if (obj && typeof obj === 'object') return Object.fromEntries(
+    Object.entries(obj).map(([k,v])=>[k,localize(v,path+'.'+k,values)]))
+  return obj
+}
 const DEFAULT_LANG = 'ru'
 
 const I18nContext = createContext(null)
@@ -20,6 +34,17 @@ const lookup = (dict, key) =>
   key.split('.').reduce((acc, part) => (acc == null ? acc : acc[part]), dict)
 
 export function I18nProvider({ children, initialLang }) {
+  const [site, setSite] = useState(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(()=>{
+    const controller = new AbortController()
+    api.get('/site',{signal:controller.signal,timeout:95000}).then(({data})=>{
+      if (!data?.version || !data.values) throw Error()
+      setSite(data)
+    }).catch(()=>{if(!controller.signal.aborted) setFailed(true)})
+    return ()=>controller.abort()
+  },[])
+  const contacts = useMemo(()=>Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,site?.values[k] ?? v])),[site])
   const [lang, setLangState] = useState(() => initialLang || pathLang(location.pathname))
   useEffect(() => {
     const sync = () => setLangState(pathLang(location.pathname))
@@ -42,14 +67,15 @@ export function I18nProvider({ children, initialLang }) {
   setDateLocale(lang)
   if (typeof document !== 'undefined') document.documentElement.lang = lang
 
+  const copy = useMemo(()=>site ? localize(dictionaries[lang],lang,site.values) : dictionaries[lang],[site,lang])
   const t = useCallback((key, vars) => {
     // Fall back to Russian, then the key itself: a missing string stays visible but harmless.
-    const raw = lookup(dictionaries[lang], key) ?? lookup(dictionaries[DEFAULT_LANG], key) ?? key
+    const raw = lookup(copy, key) ?? lookup(dictionaries[DEFAULT_LANG], key) ?? key
     if (typeof raw !== 'string' || !vars) return raw
     return raw.replace(/\{(\w+)\}/g, (match, name) => (vars[name] ?? match))
-  }, [lang])
+  }, [copy])
 
-  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t])
+  const value = useMemo(() => ({ lang, setLang, t, site, setSite, failed, contacts }), [lang, setLang, t, site, failed, contacts])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

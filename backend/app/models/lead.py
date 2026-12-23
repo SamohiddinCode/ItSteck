@@ -32,6 +32,8 @@ class Lead(Base):
     status: Mapped[LeadStatus] = mapped_column(
         SAEnum(LeadStatus), default=LeadStatus.new, nullable=False, index=True
     )
+    details: Mapped[str | None] = mapped_column(Text, nullable=True)
+    delivery: Mapped[str | None] = mapped_column(String(16), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

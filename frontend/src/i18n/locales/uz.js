@@ -393,7 +393,14 @@ export default {
     home: 'Bosh sahifaga',
   },
 
+  siteLabel: "Sayt",
+  priceLabel: "Narx, so‘m",
   login: {
+    identity: "Login yoki email",
+    fresh: "Yangi parol · kamida 12 belgi",
+    repeat: "Parolni takrorlang",
+    mismatch: "Parollar mos, vaqtincha paroldan farqli va 12 belgidan 72 baytgacha bo‘lsin.",
+    unavailable: "Kirish amalga oshmadi. Keyinroq qayta urining.",
     title: 'Panelga kirish',
     subtitle: 'Platformani boshqarish uchun tizimga kiring.',
     email: 'Email',

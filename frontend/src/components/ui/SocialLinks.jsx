@@ -1,13 +1,6 @@
 import { Instagram } from 'lucide-react'
 
-// Existing deployments can still supply the previous handles as build arguments.
-const telegram = import.meta.env.VITE_TELEGRAM_URL?.trim()
-const instagram = import.meta.env.VITE_INSTAGRAM_URL?.trim()
-const TELEGRAM_URL = !telegram || /^https?:\/\/t\.me\/itstek\/?$/i.test(telegram)
-  ? 'https://t.me/it_stek' : telegram
-const INSTAGRAM_URL = !instagram || /^https?:\/\/(www\.)?instagram\.com\/itstek\/?$/i.test(instagram)
-  ? 'https://www.instagram.com/it_stek' : instagram
-
+import { useContacts } from '@/i18n'
 /* Telegram paper-plane glyph — lucide ships no brand mark for it.
    Path from Font Awesome Free (telegram-plane), CC BY 4.0. */
 function TelegramIcon({ className }) {
@@ -18,12 +11,13 @@ function TelegramIcon({ className }) {
   )
 }
 
-const socials = [
+export default function SocialLinks({ className = '' }) {
+  const { telegram: TELEGRAM_URL, instagram: INSTAGRAM_URL } = useContacts()
+  const socials = [
   { href: TELEGRAM_URL, label: 'Telegram', icon: <TelegramIcon className="w-4 h-4" /> },
   { href: INSTAGRAM_URL, label: 'Instagram', icon: <Instagram className="w-[18px] h-[18px]" strokeWidth={1.8} /> },
 ]
 
-export default function SocialLinks({ className = '' }) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       {socials.map(({ href, label, icon }) => (

@@ -35,6 +35,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     RULES = {
         ("POST", "/api/auth/login"): (10, 600),
+        ("POST", "/api/applications"): (6, 600),
         ("POST", "/api/leads"): (5, 600),
     }
 

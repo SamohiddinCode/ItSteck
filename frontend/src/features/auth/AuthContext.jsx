@@ -8,7 +8,7 @@ export const homeForRole = (role) => (role === 'manager' ? '/admin/leads' : '/ad
 
 function readToken(token) {
   try {
-    const payload = JSON.parse(atob(token.split('.')[1]))
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
     if (payload.exp * 1000 < Date.now()) return null
     return { id: payload.sub, role: payload.role || null }
   } catch {
@@ -25,8 +25,8 @@ export function AuthProvider({ children }) {
     setUser(null)
   }, [])
 
-  const login = useCallback(async (email, password) => {
-    const res = await api.post('/auth/login', { email, password })
+  const login = useCallback(async (email, password, new_password) => {
+    const res = await api.post('/auth/login', { email, password, new_password })
     localStorage.setItem('access_token', res.data.access_token)
     const me = await api.get('/auth/me').then((r) => r.data)
     setUser(me)

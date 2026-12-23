@@ -58,6 +58,8 @@ class LeadUpdate(BaseModel):
 
 
 class LeadOut(LeadBase):
+    details: str | None = None
+    delivery: str | None = None
     id: UUID
     status: LeadStatus
     notes: str | None

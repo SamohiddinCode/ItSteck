@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
-  LayoutDashboard, BookOpen, Users, UserCheck, LogOut, Award, ShieldCheck, Tag,
+  Settings, LayoutDashboard, BookOpen, Users, UserCheck, LogOut, Award, ShieldCheck, Tag,
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthContext'
 import Logo from '@/components/ui/Logo'
@@ -20,6 +20,7 @@ const nav = [
   { to: '/admin/leads', key: 'admin.nav.leads', icon: UserCheck, roles: ['admin', 'manager'] },
   { to: '/admin/certificates', key: 'admin.nav.certificates', icon: Award, roles: ['admin'] },
   { to: '/admin/promotions', key: 'admin.nav.promotions', icon: Tag, roles: ['admin'] },
+  { to: '/admin/site', key: 'siteLabel', icon: Settings, roles: ['admin'] },
   { to: '/admin/users', key: 'admin.nav.team', icon: ShieldCheck, roles: ['admin'] },
 ]
 

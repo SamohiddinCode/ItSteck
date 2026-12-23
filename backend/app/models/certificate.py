@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import String, DateTime, ForeignKey, Uuid
+from sqlalchemy import JSON, String, DateTime, ForeignKey, Uuid
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
@@ -29,7 +29,7 @@ class Certificate(Base):
 
     # [{"subject": "Python Basics", "grade": "5"}, ...] — an immutable snapshot
     # of what the student was graded on, so it lives with the document.
-    subjects: Mapped[list[dict]] = mapped_column(JSONB, nullable=False, default=list)
+    subjects: Mapped[list[dict]] = mapped_column(JSON().with_variant(JSONB, "postgresql"), nullable=False, default=list)
 
     issued_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

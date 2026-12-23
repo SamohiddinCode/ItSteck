@@ -20,13 +20,13 @@ async def send_lead_notification(
     safe_phone = escape(phone)
     course_display = escape(course_name or "Not specified")
     message = (
-        f"🔥 <b>New Lead</b>\n\n"
+        f"IT STEK · <b>Заявка</b>\n\n"
         f"👤 Name: {safe_name}\n"
         f"📞 Phone: {safe_phone}\n"
     )
     if telegram_username:
         message += f"✈️ Telegram: @{escape(telegram_username)}\n"
-    message += f"📚 Course: {course_display}"
+    message += f"📚 {course_display}"
 
     url = f"https://api.telegram.org/bot{settings.BOT_TOKEN}/sendMessage"
     payload = {
@@ -65,7 +65,7 @@ async def send_lead_notification(
         logger.error("Telegram request timed out")
         return False
     except Exception as e:
-        logger.error(f"Telegram unexpected error: {e}")
+        logger.error("Telegram error: %s", type(e).__name__)
         return False
 
 
@@ -98,4 +98,4 @@ async def test_telegram() -> dict:
                 "send_result": send_data,
             }
     except Exception as e:
-        return {"ok": False, "error": str(e)}
+        return {"ok": False, "error": type(e).__name__}

@@ -37,7 +37,7 @@ function InfoCard({ icon: Icon, title, text, index }) {
 
 export default function About() {
   const c = useT()('academy')
-  const [before, after] = c.title.split(c.titleAccent)
+  const [before, after] = c.title.includes(c.titleAccent) ? [c.title.slice(0,c.title.indexOf(c.titleAccent)),c.title.slice(c.title.indexOf(c.titleAccent)+c.titleAccent.length)] : [c.title]
 
   return (
     <div className="overflow-x-hidden">
@@ -49,7 +49,7 @@ export default function About() {
             {c.tag}
           </motion.div>
           <motion.h1 {...fadeUp(.1)} className="hero-title">
-            {before}<span className="text-gradient">{c.titleAccent}</span>{after}
+            {before}<span className="text-gradient">{c.title.includes(c.titleAccent) && c.titleAccent}</span>{after}
           </motion.h1>
           <motion.p {...fadeUp(.2)} className="section-intro">
             {c.intro}

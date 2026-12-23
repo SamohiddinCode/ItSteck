@@ -12,8 +12,7 @@ import { submitLead, deliveryCopy } from '@/services/submitLead'
 import { isValidSubscriber, toE164 } from '@/utils/phone'
 import { useI18n } from '@/i18n'
 
-import en from '@/i18n/locales/business.en'
-import uz from '@/i18n/locales/business.uz'
+
 import { formatPhone } from '@/utils/phone'
 
 const teamPresets = [5, 8, 12, 20, 35, 50]
@@ -22,63 +21,6 @@ const estimatedGroupCapacity = 10
 
 const audienceIcons = [Code2, Building2, Headphones]
 const benefitIcons = [Users, BarChart3, Clock3, Sparkles, Zap, FileCheck2]
-const copy = {
-  ru: {
-    audienceTag: 'Кому мы помогаем', unit: 'чел.', hour: 'часов',
-    durations: ['1–2 месяца', '2–4 месяца', '2–4 недели', 'Индивидуально'],
-    consent: 'Я согласен на обработку персональных данных согласно политике конфиденциальности.',
-    failed: 'Что-то пошло не так. Попробуйте ещё раз.',
-    long: 'Сократите данные заявки до 255 символов.',
-    direct: 'Ответим и уточним задачи команды', confidential: 'Конфиденциальность и NDA',
-    alternate: 'Telegram / Email', notes: 'Дополнительные пожелания к программе',
-    badge: 'Корпоративное обучение IT-команд',
-    title: 'Развивайте команду. Усиливайте бизнес.',
-    sub: 'Практическое обучение под задачи вашей компании: от цифровой грамотности до разработки, кибербезопасности и AI-автоматизации.',
-    discuss: 'Обсудить обучение', programs: 'Смотреть программы',
-    facts: [['100%', 'живые занятия с менторами'], ['HR-дашборд', 'контроль посещаемости и прогресса'], ['Кастомный стек', 'программа под задачи компании'], ['от 5 чел.', 'скидки от объёма']],
-    audienceTitle: 'Решения для трёх ключевых типов команд',
-    audienceSub: 'Каждое направление сфокусировано на конкретной бизнес-задаче.',
-    audiences: [
-      { tag: 'IT-команды и стартапы', title: 'Доучить и переквалифицировать Junior-сотрудников', text: 'Повышаем продуктивность новичков, синхронизируем стек технологий и сокращаем срок онбординга.', bullets: ['Frontend: React, TypeScript, Next.js', 'Backend: Node.js, Python', 'Code review, Git flow и CI/CD', 'QA и кибербезопасность'] },
-      { tag: 'Компании вне IT', title: 'Цифровая грамотность, AI-инструменты и кибергигиена', text: 'Обучаем маркетинг, продажи, логистику, финансы и HR практической работе с современными инструментами.', bullets: ['ChatGPT, Claude, Copilot', 'Автоматизация отчётов и презентаций', 'Работа с данными', 'Безопасная работа с информацией'] },
-      { tag: 'Кол-центры и операционные отделы', title: 'Автоматизация через «вайб-кодинг» и no-code', text: 'Учим автоматизировать рутинные процессы без глубокого погружения в computer science.', bullets: ['Cursor, Claude Code и ChatGPT', 'Утилиты за часы', 'Telegram-боты и интеграции', 'Быстрее обработка запросов'] },
-    ],
-    formatTag: 'Что мы предлагаем', formatTitle: 'Корпоративный формат под ключ', formatSub: 'Всё необходимое для прозрачного, эффективного и измеримого обучения вашей команды.',
-    benefits: [
-      ['Корпоративные группы', 'Закрытый поток только для вашей команды с разбором реальных кейсов под NDA.'],
-      ['Отчётность для руководства', 'Посещаемость, успеваемость, домашние задания и срезы прогресса для HR.'],
-      ['Гибкий график', 'Утром, днём, вечером или в выходные — без остановки рабочих процессов.'],
-      ['Скидки от объёма', 'Специальные условия для групп от 5, 15 и 30 сотрудников.'],
-      ['Кастомные программы', 'Адаптируем программу под стек, инструменты и реальные задачи компании.'],
-      ['Официальный договор', 'Полный пакет закрывающих документов и счетов-фактур.'],
-    ],
-    programTag: 'Популярные направления B2B', programTitle: 'Готовые программы и кастомные треки', custom: 'Запросить программу под свой стек',
-    programList: [
-      ['AI-инструменты и вайб-кодинг для бизнеса', '1–2 месяца · 32 часа', ['Промпт-инжиниринг', 'Cursor и AI-кодинг', 'Автоматизация таблиц и CRM', 'Telegram-боты']],
-      ['Upskilling Junior → Middle разработчиков', '2–4 месяца · 64 часа', ['TypeScript и React Architecture', 'Node.js / Python REST API', 'Clean Code & Patterns', 'Code Review и CI/CD']],
-      ['Кибергигиена и цифровая безопасность', '2–4 недели · 16 часов', ['Защита от фишинга', 'Парольная политика и 2FA', 'Безопасная работа с данными', 'Инцидент-менеджмент']],
-      ['Кастомный стек под запрос компании', 'Индивидуально', ['Анализ вашего стека', 'Авторская программа', 'Проект на кодовой базе компании', 'Финальная аттестация']],
-    ],
-    calcTag: 'Калькулятор обучения', calcTitle: 'Оцените параметры для вашей команды', calcSub: 'Выберите размер группы и направление — получите предварительную оценку условий.',
-    employees: 'Количество сотрудников', direction: 'Направление обучения', schedule: 'График занятий',
-    directions: ['AI-инструменты и вайб-кодинг', 'Junior → Middle Upskilling', 'Кибергигиена и безопасность', 'Кастомная программа'],
-    schedules: ['Рабочие дни', 'Вечерний / Выходные', 'Экспресс-интенсив'],
-    estimate: 'Ориентировочные параметры потока', discount: 'Скидка от объёма', hours: 'Объём занятий', duration: 'Срок обучения', report: 'Отчётность для руководства включена', requestCalc: 'Запросить детальный расчёт',
-    stepsTag: 'Как мы работаем', stepsTitle: 'От заявки до измеримого результата',
-    steps: [['01', 'Аудит и брифинг', 'Определяем стек, задачи и бизнес-KPI.'], ['02', 'Кастомизация программы', 'Методисты адаптируют трек под вашу команду.'], ['03', 'Входное тестирование', 'Оцениваем уровень и делим сотрудников на группы.'], ['04', 'Живые занятия и отчёты', 'Менторы ведут практику, HR получает аналитику.'], ['05', 'Защита проектов', 'Итоговый срез компетенций и сертификаты.']],
-    formTag: 'Прямая связь', formTitle: 'Обсудить корпоративное обучение', formSub: 'Оставьте заявку — B2B-эксперт свяжется с вами и подготовит персональное предложение.', company: 'Название компании', companyPh: 'ООО «Ваша компания»', contact: 'Ваше имя и должность', contactPh: 'Имя, HR Director', team: 'Размер команды', phone: 'Рабочий телефон', wish: 'Направление', send: 'Запросить коммерческое предложение', sending: 'Отправляем…', success: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.', required: 'Заполните название компании, имя и корректный телефон.',
-    faqTag: 'FAQ', faqTitle: 'Частые вопросы о корпоративном обучении', faqs: [
-      ['Работаете ли вы по официальному договору и безналичному расчёту?', 'Да, работаем с юридическими лицами по официальному договору и предоставляем полный пакет закрывающих документов.'],
-      ['Можно ли адаптировать программу под специфику нашего бизнеса?', 'Да. Перед стартом проводим аудит задач, стека и уровня команды, после чего адаптируем программу и практические проекты.'],
-      ['Как руководство узнает о прогрессе?', 'Предоставляем регулярные отчёты по посещаемости, успеваемости, домашним заданиям и динамике навыков.'],
-      ['На каком языке проходят занятия?', 'Занятия доступны на русском и узбекском языках.'],
-      ['Что делать, если сотрудник пропустил занятие?', 'Предоставим материалы и запись, а при необходимости организуем отработку с куратором.'],
-    ],
-    cta: 'Готовы повысить продуктивность и IT-навыки вашей команды?', ctaSub: 'Обсудим задачи бизнеса и составим программу за один рабочий день.',
-  },
-  en, uz,
-}
-
 const fadeUp = (delay = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 }, transition: { duration: 0.5, delay } })
 
 function SectionHead({ tag, title, sub }) {
@@ -90,9 +32,9 @@ function SectionHead({ tag, title, sub }) {
 }
 
 export default function Business() {
-  const { lang } = useI18n()
-  const c = copy[lang] ?? copy.ru
-  const contactPhone = '+998901234567'
+  const { lang, t, contacts } = useI18n()
+  const c = t('business')
+  const contactPhone = contacts.businessPhone
   const [people, setPeople] = useState(8)
   const [direction, setDirection] = useState(0)
   const [schedule, setSchedule] = useState(0)
@@ -249,7 +191,7 @@ export default function Business() {
       <p className="flex gap-3"><MessageSquareText className="w-5 h-5 text-primary"/>{c.direct}</p>
     <a className="action-link" href={`tel:${contactPhone}`}>{formatPhone(contactPhone)}</a>
     {c.telegram && (
-      <a className="action-link" href="https://t.me/itstek_business" target="_blank" rel="noopener noreferrer">
+      <a className="action-link" href={contacts.businessTelegram} target="_blank" rel="noopener noreferrer">
         {c.telegram}
       </a>
     )}
@@ -268,7 +210,7 @@ export default function Business() {
       <Select label={c.wish} value={form.wish} onChange={e=>setForm({...form,wish:+e.target.value})}>{wishes.map((x,i)=><option key={x} value={i}>{x}</option>)}</Select></div>
       <Input label={c.alternate} value={form.alternate} onChange={e=>setForm({...form,alternate:e.target.value})}/>
     <Input label={c.notes} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/>
-    <label className="sm:col-span-2 consent-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p role="status" className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:deliveryCopy[lang][status]} {status==='fail' && <a className="underline" href="https://t.me/it_stek">Telegram</a>}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full">{loading ? deliveryCopy[lang].wait : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
+    <label className="sm:col-span-2 consent-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5 accent-primary"/><span>{c.consent}</span></label>{status && <p role="status" className={`sm:col-span-2 text-sm ${status==='success'?'text-emerald-400':'text-danger'}`}>{status==='success'?c.success:status==='error'?c.required:status==='long'?c.long:deliveryCopy[lang][status]} {status==='fail' && <a className="underline" href={contacts.telegram}>Telegram</a>}</p>}<Button onClick={submit} disabled={!consent} loading={loading} size="lg" className="sm:col-span-2 w-full">{loading ? deliveryCopy[lang].wait : c.send}<ArrowRight className="w-4 h-4"/></Button></motion.div></div></section>
 
     <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <SectionHead tag={c.faqTag} title={c.faqTitle}/>

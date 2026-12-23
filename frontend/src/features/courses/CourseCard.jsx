@@ -21,6 +21,7 @@ export default function CourseCard({ course }) {
         <h3 className="card-title group-hover:text-primary transition-colors line-clamp-2">
           {course.title}
         </h3>
+        {course.price_uzs != null && <p className="font-semibold text-primary mb-3">{course.price_uzs.toLocaleString('ru-RU')} UZS</p>}
         <p className="card-copy flex-1">{truncate(course.description, 100)}</p>
       </div>
       <div className="action-link">

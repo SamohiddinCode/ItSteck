@@ -20,6 +20,7 @@ const About = lazy(() => import('@/pages/About'))
 const Legal = lazy(() => import('@/pages/Legal'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const Login = lazy(() => import('@/pages/admin/Login'))
+const SiteEditor = lazy(() => import('@/pages/admin/Site'))
 const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
 const CoursesList = lazy(() => import('@/pages/admin/CoursesList'))
 const TeachersList = lazy(() => import('@/pages/admin/TeachersList'))
@@ -89,7 +90,8 @@ function Site() {
               <Route path="promotions" element={
                 <ProtectedRoute roles={['admin']}><PromotionsList /></ProtectedRoute>
               } />
-              <Route path="users" element={
+              <Route path="site" element={<ProtectedRoute roles={['admin']}><SiteEditor /></ProtectedRoute>} />
+              <Route path="users"  element={
                 <ProtectedRoute roles={['admin']}><UsersList /></ProtectedRoute>
               } />
             </Route>

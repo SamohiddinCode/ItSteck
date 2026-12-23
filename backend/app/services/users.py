@@ -107,6 +107,8 @@ async def update_user(user_id: UUID, data: UserUpdate, db: AsyncSession, actor: 
 
     if "password" in changes:
         user.hashed_password = hash_password(changes.pop("password"))
+        user.session_version += 1
+        user.must_change = False
 
     for field, value in changes.items():
         setattr(user, field, value)

@@ -18,6 +18,9 @@ export default function Login() {
   const from = location.state?.from?.pathname || '/admin'
 
   const [form, setForm] = useState({ email: '', password: '' })
+  const [change, setChange] = useState(false)
+  const [next, setNext] = useState('')
+  const [repeat, setRepeat] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -25,13 +28,15 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e?.preventDefault()
     if (!form.email || !form.password) return setError(t('login.fillAll'))
+    if (change && (next !== repeat || next === form.password || next.trim().length < 12 || new TextEncoder().encode(next).length > 72)) return setError(t('login.mismatch'))
     setError('')
     setLoading(true)
     try {
-      await login(form.email, form.password)
+      await login(form.email.trim(), form.password, change ? next : undefined)
       navigate(from, { replace: true })
     } catch (err) {
-      setError(err?.response?.data?.detail || t('login.invalid'))
+      if (err.response?.status === 409) return setChange(true)
+      setError(err.response?.status === 401 ? t('login.invalid') : t('login.unavailable'))
     } finally {
       setLoading(false)
     }
@@ -66,9 +71,9 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <Input
-              label={t('login.email')}
-              type="email"
-              placeholder="admin@itstek.com"
+              label={t('login.identity')}
+              type="text" autoComplete="username"
+              placeholder="admin"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               autoFocus
@@ -77,7 +82,7 @@ export default function Login() {
               <label htmlFor="login-password" className="label">{t('login.password')}</label>
               <div className="relative">
                 <input
-                  id="login-password" type={showPass ? 'text' : 'password'}
+                  autoComplete="current-password" id="login-password" type={showPass ? 'text' : 'password'}
                   placeholder="••••••••"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -90,6 +95,10 @@ export default function Login() {
               </div>
             </div>
 
+            {change && <>
+              <Input label={t('login.fresh')} type="password" autoComplete="new-password" required value={next} onChange={e=>setNext(e.target.value)} />
+              <Input label={t('login.repeat')} type="password" autoComplete="new-password" required value={repeat} onChange={e=>setRepeat(e.target.value)} />
+            </>}
             {error && (
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 className="text-danger text-sm bg-danger/10 border border-danger/20 rounded-lg px-4 py-2.5">

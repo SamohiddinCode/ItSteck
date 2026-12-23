@@ -58,6 +58,7 @@ export default function CourseDetail() {
         )}
 
         <h1 className="section-title mb-4">{course.title}</h1>
+        {course.price_uzs != null && <p className="font-semibold text-primary mb-3">{course.price_uzs.toLocaleString('ru-RU')} UZS</p>}
         <p className="section-intro !ml-0 mb-10">{course.description}</p>
 
         <Link to={`/apply?course=${course.id}`}

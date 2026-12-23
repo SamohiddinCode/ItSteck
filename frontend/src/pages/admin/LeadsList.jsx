@@ -43,6 +43,7 @@ function StatusModal({ lead, onClose, onSave }) {
             @{lead.telegram_username}
           </a>
         )}
+        <p className="whitespace-pre-line break-words text-sm">{lead.details}</p>
         {lead.course_rel && <p className="text-primary text-sm">{lead.course_rel.title}</p>}
       </div>
       <Select label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -112,9 +113,12 @@ export default function LeadsList() {
     },
     {
       key: 'course', label: 'Course',
-      render: (row) => <span className="text-muted text-sm">{row.course_rel?.title || '—'}</span>
+      render: (row) => <span className="text-muted text-sm">{row.details?.split('\n')[0] || row.course_rel?.title || '—'}</span>
     },
     {
+      key: 'delivery', label: 'Telegram',
+      render: row => <span className={row.delivery === 'failed' ? 'text-danger' : 'text-muted'}>{row.delivery || '—'}</span>
+    }, {
       key: 'status', label: 'Status',
       render: (row) => <StatusBadge status={row.status} />
     },

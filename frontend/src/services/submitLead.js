@@ -1,5 +1,5 @@
-// Public intake only. Never attach an admin session to the notification service.
-const endpoint = 'https://itstek-leads.onrender.com/leads'
+import { API_BASE_URL } from './api'
+const endpoint = API_BASE_URL + '/applications'
 
 export const deliveryCopy = {
   ru: {wait:'Отправляем заявку…', fail:'Доставка не подтверждена. Данные остались в форме. Попробуйте ещё раз или свяжитесь с нами в Telegram.', limit:'Слишком много попыток. Повторите через минуту.'},

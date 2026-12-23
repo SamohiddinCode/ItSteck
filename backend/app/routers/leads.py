@@ -10,8 +10,8 @@ router = APIRouter(prefix="/leads", tags=["leads"])
 
 
 @router.post("", response_model=LeadOut, status_code=201)
-async def create_lead(data: LeadCreate, db: DBSession):
-    """Public endpoint — submit application form."""
+async def create_lead(data: LeadCreate, db: DBSession, _: CurrentStaff):
+    """Manual entry by staff."""
     return await lead_service.create_lead(data, db)
 
 

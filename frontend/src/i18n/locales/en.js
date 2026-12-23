@@ -393,7 +393,14 @@ export default {
     home: 'Go Home',
   },
 
+  siteLabel: "Website",
+  priceLabel: "Price, UZS",
   login: {
+    identity: "Username or email",
+    fresh: "New password · 12+ characters",
+    repeat: "Confirm new password",
+    mismatch: "Passwords must match and differ from the temporary one. Minimum 12 characters, maximum 72 bytes.",
+    unavailable: "Sign-in failed. Check your details and try again later.",
     title: 'Admin Login',
     subtitle: 'Sign in to manage your platform.',
     email: 'Email',

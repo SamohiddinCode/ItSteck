@@ -23,16 +23,17 @@ export default function TeacherForm({ teacher, onSuccess, onCancel }) {
   const handleSubmit = async () => {
     const e = validate()
     if (Object.keys(e).length) return setErrors(e)
+    const payload = { ...form, photo_url: form.photo_url || null }
     setLoading(true)
     try {
       if (teacher) {
-        await teacherService.update(teacher.id, form)
+        await teacherService.update(teacher.id, payload)
       } else {
-        await teacherService.create(form)
+        await teacherService.create(payload)
       }
       onSuccess()
     } catch (err) {
-      setErrors({ submit: err?.response?.data?.detail || 'Something went wrong' })
+      setErrors({ submit: err.response?.data?.detail?.[0]?.msg || 'Проверьте поля формы' })
     } finally {
       setLoading(false)
     }

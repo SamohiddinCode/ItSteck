@@ -10,10 +10,12 @@ import { Select } from '@/components/ui/Input'
 import PhoneInput from '@/components/ui/PhoneInput'
 import { isValidSubscriber, toE164, formatPhone } from '@/utils/phone'
 import { isValidHandle, normalizeHandle } from '@/utils/telegram'
-import { CONTACT_PHONE } from '@/config'
+import { useContacts } from '@/i18n'
 import { useI18n } from '@/i18n'
 
 export default function Apply() {
+  const contacts = useContacts()
+  const CONTACT_PHONE = contacts.phone
   const { t, lang } = useI18n()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -57,6 +59,7 @@ export default function Apply() {
       const handle = normalizeHandle(form.telegram_username)
       await submitLead({
         source: 'apply', consent, name: form.name.trim(), phone: toE164(form.phone),
+        course_id: form.course_id || undefined,
         course: courses.find(item => String(item.id) === form.course_id)?.title,
         telegram: handle ? '@' + handle : undefined,
       })
@@ -113,7 +116,7 @@ export default function Apply() {
               ))}
             </Select>
           )}
-          {errors.submit && <p role="alert" className="text-sm text-danger">{deliveryCopy[lang][errors.submit] || t(errors.submit)} {errors.submit === 'fail' && <a className="underline" href="https://t.me/it_stek">Telegram</a>}</p>}
+          {errors.submit && <p role="alert" className="text-sm text-danger">{deliveryCopy[lang][errors.submit] || t(errors.submit)} {errors.submit === 'fail' && <a className="underline" href={contacts.telegram}>Telegram</a>}</p>}
           <label className="consent-row">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-violet-600" />
             <span>{t('apply.consentStart')} <Link to="/privacy" className="text-primary underline underline-offset-2">{t('apply.policy')}</Link>{t('apply.consentEnd')}</span>

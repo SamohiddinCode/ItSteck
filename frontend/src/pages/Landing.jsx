@@ -38,7 +38,7 @@ function Checklist({ items }) {
 export default function Landing() {
   const t = useT()
   const c = t('landing')
-  const [beforeAccent, afterAccent] = c.title.split(c.titleAccent)
+  const [beforeAccent, afterAccent] = c.title.includes(c.titleAccent) ? [c.title.slice(0,c.title.indexOf(c.titleAccent)),c.title.slice(c.title.indexOf(c.titleAccent)+c.titleAccent.length)] : [c.title]
   const [courses, setCourses] = useState([])
   const [teachers, setTeachers] = useState([])
   const [activeTeacher, setActiveTeacher] = useState(null)
@@ -69,7 +69,7 @@ export default function Landing() {
           </motion.div>
 
           <motion.h1 {...fadeUp(0.2)} className="hero-title">
-            {beforeAccent}<span className="text-gradient">{c.titleAccent}</span>{afterAccent}
+            {beforeAccent}<span className="text-gradient">{c.title.includes(c.titleAccent) && c.titleAccent}</span>{afterAccent}
           </motion.h1>
 
           <motion.p {...fadeUp(0.3)} className="section-intro mb-9">

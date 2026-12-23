@@ -3,11 +3,13 @@ import { Phone } from 'lucide-react'
 import Navbar from './Navbar'
 import PromoTicker from '@/components/ui/PromoTicker'
 import SocialLinks from '@/components/ui/SocialLinks'
-import { CONTACT_PHONE } from '@/config'
+import { useContacts } from '@/i18n'
 import { formatPhone } from '@/utils/phone'
 import { useT } from '@/i18n'
 
 export default function PublicLayout() {
+  const contacts = useContacts()
+  const CONTACT_PHONE = contacts.phone
   const t = useT()
 
   return (

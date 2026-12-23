@@ -30,3 +30,4 @@ Thumbs.db
 # Migrations are source code — they must be committed so every environment can
 # replay the same schema history.
 !backend/alembic/versions/*.py
+frontend/.seo-build/

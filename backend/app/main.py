@@ -1,4 +1,5 @@
 import logging
+from app.routers import site, intake
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from app.routers import (
 )
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 
@@ -35,7 +37,8 @@ async def seed_admin():
         if count == 0:
             admin = User(
                 email=settings.FIRST_ADMIN_EMAIL,
-                full_name="Super Admin",
+                full_name="IT STEK",
+                must_change=True,
                 hashed_password=hash_password(settings.FIRST_ADMIN_PASSWORD),
                 role=UserRole.admin,
             )
@@ -68,10 +71,15 @@ async def seed_catalog():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting ItStek API...")
-    await ensure_database_exists()
+    if not settings.is_production and engine.dialect.name == "postgresql":
+        await ensure_database_exists()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
         logger.info("✓ Database tables created")
+    async with AsyncSessionLocal() as db:
+        if not await db.get(site.Website, 1):
+            db.add(site.Website(id=1, values={}))
+            await db.commit()
     await seed_admin()
     await seed_catalog()
     logger.info("✓ Application ready")
@@ -94,6 +102,8 @@ setup_cors(app)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RateLimitMiddleware)
 
+app.include_router(site.router, prefix="/api")
+app.include_router(intake.router, prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(users_router, prefix="/api")
 app.include_router(courses_router, prefix="/api")
