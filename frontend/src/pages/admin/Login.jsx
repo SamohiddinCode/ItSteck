@@ -5,7 +5,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthContext'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
-import Logo from '@/components/ui/Logo'
+import AdminLogo from '@/components/ui/AdminLogo'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import LangSwitcher from '@/components/ui/LangSwitcher'
 import { useT } from '@/i18n'
@@ -61,8 +61,8 @@ export default function Login() {
         className="relative w-full max-w-sm"
       >
         {/* Logo */}
-        <div className="flex justify-center mb-10">
-          <Logo orientation="vertical" className="h-24" />
+        <div className="flex justify-center mb-8">
+          <AdminLogo />
         </div>
 
         <div className="card p-8 glow-border">

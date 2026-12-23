@@ -408,7 +408,7 @@ export default {
     submit: 'Kirish',
     fillAll: "Barcha maydonlarni to'ldiring.",
     invalid: 'Email yoki parol noto‘g‘ri',
-    footer: 'ItStek admin paneli',
+    footer: 'IT STEK admin paneli',
   },
 
   roles: {

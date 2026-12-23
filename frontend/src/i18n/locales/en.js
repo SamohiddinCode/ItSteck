@@ -408,7 +408,7 @@ export default {
     submit: 'Sign In',
     fillAll: 'Please fill in all fields.',
     invalid: 'Invalid credentials',
-    footer: 'ItStek Admin Panel',
+    footer: 'IT STEK Admin Panel',
   },
 
   roles: {

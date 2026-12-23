@@ -5,7 +5,7 @@ import {
   Settings, LayoutDashboard, BookOpen, Users, UserCheck, LogOut, Award, ShieldCheck, Tag,
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthContext'
-import Logo from '@/components/ui/Logo'
+import AdminLogo from '@/components/ui/AdminLogo'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import LangSwitcher from '@/components/ui/LangSwitcher'
 import { getInitials } from '@/utils/formatters'
@@ -41,7 +41,7 @@ export default function Sidebar() {
     <aside className="relative z-30 w-full lg:w-64 shrink-0 flex flex-col bg-surface border-b lg:border-b-0 lg:border-r border-border lg:h-dvh">
       {/* Logo */}
       <div className="px-3 h-16 shrink-0 flex items-center justify-between border-b border-border">
-        <Logo className="h-8" />
+        <AdminLogo compact />
         <ThemeToggle />
         <LangSwitcher />
         <button type="button" className="icon-control lg:hidden" aria-label={t('admin.menu')}

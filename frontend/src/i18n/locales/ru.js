@@ -408,7 +408,7 @@ export default {
     submit: 'Войти',
     fillAll: 'Заполните все поля.',
     invalid: 'Неверный email или пароль',
-    footer: 'Админ-панель ItStek',
+    footer: 'Админ-панель IT STEK',
   },
 
   roles: {
