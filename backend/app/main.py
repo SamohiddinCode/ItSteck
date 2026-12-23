@@ -82,6 +82,10 @@ async def lifespan(app: FastAPI):
             await db.commit()
     await seed_admin()
     await seed_catalog()
+    if settings.BOT_TOKEN:
+        from app.services.telegram import test_telegram
+        result = await test_telegram()
+        logger.info("Telegram membership: %s", result["status"])
     logger.info("✓ Application ready")
     yield
     await engine.dispose()

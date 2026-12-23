@@ -20,9 +20,19 @@ services:
       - key: FIRST_ADMIN_PASSWORD
         generateValue: true
       - key: PUBLIC_SITE_URL
-        value: https://itstek-panel-preview.onrender.com
+        value: https://itstek-web.onrender.com
       - key: CORS_ORIGINS
-        value: https://itstek-panel-preview.onrender.com
+        value: https://itstek-panel-preview.onrender.com,https://itstek-web.onrender.com
+      - key: BOT_TOKEN
+        fromService:
+          name: itstek-leads
+          type: web
+          envVarKey: BOT_TOKEN
+      - key: CHAT_ID
+        fromService:
+          name: itstek-leads
+          type: web
+          envVarKey: CHAT_ID
 databases:
   - name: itstek-admin-preview
     plan: free

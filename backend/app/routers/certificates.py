@@ -51,7 +51,7 @@ async def certificate_pdf(
         subjects=certificate.subjects,
         issued_at=certificate.issued_at,
         verify_url=(
-            f"{settings.PUBLIC_SITE_URL.rstrip('/')}/#/verify?code={certificate.code}"
+            f"{settings.PUBLIC_SITE_URL.rstrip('/')}/verify/?code={certificate.code}"
         ),
     )
     disposition = "attachment" if download else "inline"

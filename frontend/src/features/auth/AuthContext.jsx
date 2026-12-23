@@ -21,20 +21,20 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   const logout = useCallback(() => {
-    localStorage.removeItem('access_token')
+    localStorage.removeItem('itstek.panel.v2')
     setUser(null)
   }, [])
 
   const login = useCallback(async (email, password, new_password) => {
     const res = await api.post('/auth/login', { email, password, new_password })
-    localStorage.setItem('access_token', res.data.access_token)
+    localStorage.setItem('itstek.panel.v2', res.data.access_token)
     const me = await api.get('/auth/me').then((r) => r.data)
     setUser(me)
     return me
   }, [])
 
   useEffect(() => {
-    const token = localStorage.getItem('access_token')
+    const token = localStorage.getItem('itstek.panel.v2')
     if (!token) {
       setLoading(false)
       return

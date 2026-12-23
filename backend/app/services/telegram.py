@@ -70,32 +70,23 @@ async def send_lead_notification(
 
 
 async def test_telegram() -> dict:
-    """Call this endpoint to diagnose Telegram config."""
-    if not settings.BOT_TOKEN:
-        return {"ok": False, "error": "BOT_TOKEN is empty"}
-    if not settings.CHAT_ID:
-        return {"ok": False, "error": "CHAT_ID is empty"}
-
+    """Check membership without sending a message or logging credentials."""
+    if not settings.BOT_TOKEN or not settings.CHAT_ID:
+        return {"ok": False, "status": "unconfigured"}
+    base = f"https://api.telegram.org/bot{settings.BOT_TOKEN}/"
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            # Check token
-            me = await client.get(f"https://api.telegram.org/bot{settings.BOT_TOKEN}/getMe")
-            if me.status_code != 200:
-                return {"ok": False, "error": f"Invalid token: {me.json().get('description')}"}
-
-            bot_info = me.json()["result"]
-
-            # Try sending test message
-            send = await client.post(
-                f"https://api.telegram.org/bot{settings.BOT_TOKEN}/sendMessage",
-                json={"chat_id": settings.CHAT_ID, "text": "✅ Telegram test from ItStek API"},
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            me = (await client.get(base + "getMe")).json()
+            if not me.get("ok") or me["result"]["username"].lower() != "itstek_bot":
+                return {"ok": False, "status": "bot_unverified"}
+            result = (await client.post(base + "getChatMember", json={
+                "chat_id": settings.CHAT_ID, "user_id": me["result"]["id"]
+            })).json()
+            member = result.get("result") or {}
+            status = member.get("status", "group_unconfirmed")
+            allowed = status in ("member", "administrator", "creator") or (
+                status == "restricted" and member.get("is_member") and member.get("can_send_messages")
             )
-            send_data = send.json()
-            return {
-                "ok": send_data.get("ok"),
-                "bot": bot_info.get("username"),
-                "chat_id": settings.CHAT_ID,
-                "send_result": send_data,
-            }
-    except Exception as e:
-        return {"ok": False, "error": type(e).__name__}
+            return {"ok": bool(allowed), "status": status}
+    except (httpx.HTTPError, ValueError, KeyError):
+        return {"ok": False, "status": "check_failed"}
